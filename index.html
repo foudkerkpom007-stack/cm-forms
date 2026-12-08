@@ -100,7 +100,7 @@ details summary{cursor:pointer;min-height:40px;font-weight:600}
   <p class="eyebrow">แบบรายงานหน้างาน</p>
   <h1>รายงานประจำวันผู้รับจ้าง</h1>
   <p class="org">งานควบคุมการก่อสร้างเขื่อนป้องกันตลิ่ง · ส่งถึงผู้ควบคุมงานทาง LINE</p>
-  <div class="lock" id="lock" hidden><span id="lockName"></span><button id="unlock" type="button">เปลี่ยนโครงการ</button></div>
+  <div class="lock" id="lock" hidden><span id="lockName"></span></div>
   <div class="warn" id="prev" hidden><span id="prevTxt"></span> <button id="prevUse" type="button">เปิดมาส่ง</button> <button id="prevDrop" type="button">ทิ้ง</button></div>
   <div class="hd"><select id="proj" aria-label="โครงการ"></select><input id="date" type="date" aria-label="วันที่"></div>
   <input id="by" placeholder="ชื่อผู้รายงาน (ใส่ครั้งเดียว)" aria-label="ชื่อผู้รายงาน" autocomplete="name">
@@ -189,7 +189,12 @@ if(S.d!==today()){if(!S.sent&&(S.k.length||S.x||S.o))LS.set('cmr_prev',S);S=fres
 let PREV=LS.get('cmr_prev',null);if(PREV&&(PREV.d>=today()||PREV.sent))PREV=null;
 if(!PROJECTS.some(x=>x[0]===S.p)||!S.pc)S.p='';
 const save=()=>LS.set('cmr_state',S);
-let LOCK=pickP();if(LOCK){S.p=LOCK;S.pc=1}
+/* ลิงก์ #pNN ล็อกโครงการ เครื่องนี้จำการล็อกไว้ ผู้รับจ้างเปลี่ยนโครงการเองไม่ได้ */
+let LOCKMSG='';
+let LOCK=pickP();const SAVED=LS.get('cmr_lock',null);
+if(LOCK){if(SAVED&&SAVED!==LOCK){LOCKMSG='เครื่องนี้ล็อกไว้กับโครงการอื่นแล้ว เปลี่ยนโครงการไม่ได้';LOCK=SAVED}else LS.set('cmr_lock',LOCK)}
+else if(SAVED&&PROJECTS.some(x=>x[0]===SAVED))LOCK=SAVED;
+if(LOCK){S.p=LOCK;S.pc=1}
 let BY=LS.get('cmr_by','');
 
 const qtyOf=w=>w.mode==='trip'?num(w.t)*num(w.tv):num(w.q);
@@ -267,7 +272,6 @@ document.addEventListener('click',async e=>{
   if(b.id==='same'&&last){S.k=last.k.map(w=>({...w,q:'',t:0}));if(last.p&&!LOCK&&!S.p){S.p=last.p;S.pc=1}all();toast('ดึงรายการงานล่าสุดแล้ว ใส่ปริมาณของวันนี้')}
   if(b.id==='prevUse'&&PREV&&(!LOCK||PREV.p===LOCK)){S={...PREV};LS.set('cmr_prev',null);PREV=null;all();toast('เปิดรายงานวันที่ '+thDate(S.d)+' แล้ว ตรวจและส่ง')}
   if(b.id==='prevDrop'){LS.set('cmr_prev',null);PREV=null;rOut()}
-  if(b.id==='unlock'){LOCK='';rLock();$('proj').focus()}
   if((b.id==='copy')&&!S.p){toast('เลือกโครงการก่อน');$('proj').focus();return}
   if(b.id==='copy'){rOut();try{await navigator.clipboard.writeText(message());markSent();toast('คัดลอกแล้ว ไปวางในแชท LINE ผู้ควบคุมงาน')}catch(err){$('out').scrollIntoView();toast('คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก')}}
   if(b.id==='reset'){if(b.dataset.arm){S=fresh(S);all();delete b.dataset.arm;b.textContent='ล้างงานวันนี้';toast('ล้างแล้ว คนและเครื่องจักรยังอยู่')}else{b.dataset.arm=1;b.textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{delete b.dataset.arm;b.textContent='ล้างงานวันนี้'},4000)}}
@@ -285,10 +289,15 @@ document.addEventListener('input',e=>{
   else if(t.id==='other')S.o=t.value;else if(t.id==='prob')S.x=t.value;else if(t.id==='fix')S.f=t.value;
   else return;rOut();
 });
-$('proj').addEventListener('change',e=>{S.p=e.target.value;S.pc=1;rOut()});
-window.addEventListener('hashchange',()=>{const c=pickP();if(c){LOCK=c;S.p=c;S.pc=1;all()}});
+$('proj').addEventListener('change',e=>{if(LOCK){e.target.value=S.p;return}S.p=e.target.value;S.pc=1;rOut()});
+window.addEventListener('hashchange',()=>{const c=pickP();
+  if(!LOCK&&c){LOCK=c;LS.set('cmr_lock',c);S.p=c;S.pc=1;all();return}
+  if(c&&c!==LOCK){toast('ลิงก์นี้เป็นของโครงการอื่น เปลี่ยนโครงการไม่ได้');history.replaceState(null,'','#'+LOCK)}
+  if(LOCK){S.p=LOCK;rLock();rOut()}
+});
 $('date').addEventListener('change',e=>{if(e.target.value){S.d=e.target.value;S.sent='';rOut()}});
 all();
+if(LOCKMSG)setTimeout(()=>toast(LOCKMSG),300);
 }
 </script>
 </body>
