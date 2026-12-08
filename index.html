@@ -267,7 +267,7 @@ function encode(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';
 function items(){return S.k.map(w=>({n:w.n,q:String(+qtyOf(w).toFixed(3)),u:w.u,l:locOf(w)}))}
 function message(){
   const p=PROJECTS.find(x=>x[0]===S.p)||['','(ไม่มีรหัสโครงการ)',''];const L=[];
-  L.push('รายงานประจำวันผู้รับจ้าง '+thDate(S.d));L.push('โครงการ: '+p[1]+' (สัญญา '+p[2]+')');if(BY.trim())L.push('ผู้รายงาน: '+BY.trim());
+  L.push('รายงานประจำวันผู้รับจ้าง '+thDate(S.d));L.push('โครงการ: '+p[1]+' ('+p[2]+')');if(BY.trim())L.push('ผู้รายงาน: '+BY.trim());
   const allR=S.w.every(w=>w.r),allD=S.w.every(w=>!w.r);
   const lv=S.w.every(w=>w.l===S.w[0].l)?S.w[0].l:S.w.map(w=>w.l||'-').join('/');
   L.push('สภาพอากาศ: '+(allD?'ไม่ตกทั้งวัน':allR?'ฝนตกทั้งวัน':S.w.map((w,i)=>PER[i]+(w.r?' ฝนตก':' ไม่ตก')).join(', '))+(lv?' · น้ำ '+lv+' ม.':''));
