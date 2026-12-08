@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>รายงานผู้รับจ้างประจำวัน</title>
+<title>แบบรายงานประจำวันผู้รับจ้าง · งานควบคุมการก่อสร้างเขื่อนป้องกันตลิ่ง</title>
+<meta name="description" content="แบบรายงานประจำวันสำหรับผู้รับจ้างส่งถึงผู้ควบคุมงาน กรอกบนมือถือ ส่งทาง LINE ข้อมูลไม่ถูกเก็บบนเซิร์ฟเวอร์">
+<meta property="og:title" content="แบบรายงานประจำวันผู้รับจ้าง">
+<meta property="og:description" content="งานควบคุมการก่อสร้างเขื่อนป้องกันตลิ่ง · กรอกบนมือถือ ส่งให้ผู้ควบคุมงานทาง LINE">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f5560">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f5560'/%3E%3Cpath d='M7 9h18M7 16h18M7 23h11' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="ฟอร์มรายงานประจำวันบนมือถือสำหรับหน้างานก่อสร้าง แตะนับคนงาน เครื่องจักร เที่ยวรถ ใส่ปริมาณงานและตำแหน่ง กม. แล้วส่งข้อความเข้า LINE ผู้ควบคุมงาน มีปุ่มส่งลิงก์ฟอร์มที่เลือกโครงการไว้แล้วให้หน้างาน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
@@ -28,6 +34,8 @@ h1,h2,.big{font-family:"IBM Plex Sans Thai",Sarabun,sans-serif}
 .lock{display:flex;justify-content:space-between;gap:8px;align-items:center;font:600 18px/1.3 "IBM Plex Sans Thai",Sarabun,sans-serif;margin-bottom:8px}
 .top button{min-height:40px;background:#0b3f47;color:#fff;border-color:#3d7f88;font-size:15px;flex:none}
 .top #by{margin-top:8px}
+.top .org{margin:-6px 0 10px;font-size:15px;opacity:.9}
+.top .eyebrow{font-size:14px;letter-spacing:.02em;opacity:.85;margin:0 0 2px}
 .hd.one{grid-template-columns:minmax(0,1fr)}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) 10.5em;gap:8px}
 main{padding:12px 12px 150px}
@@ -87,7 +95,9 @@ details summary{cursor:pointer;min-height:40px;font-weight:600}
 </head>
 <body>
 <header class="top"><div class="col">
+  <p class="eyebrow">แบบรายงานหน้างาน</p>
   <h1>รายงานประจำวันผู้รับจ้าง</h1>
+  <p class="org">งานควบคุมการก่อสร้างเขื่อนป้องกันตลิ่ง · ส่งถึงผู้ควบคุมงานทาง LINE</p>
   <div class="lock" id="lock" hidden><span id="lockName"></span><button id="unlock" type="button">เปลี่ยนโครงการ</button></div>
   <div class="hd"><select id="proj" aria-label="โครงการ"></select><input id="date" type="date" aria-label="วันที่"></div>
   <input id="by" placeholder="ชื่อผู้รายงาน (ใส่ครั้งเดียว)" aria-label="ชื่อผู้รายงาน" autocomplete="name">
