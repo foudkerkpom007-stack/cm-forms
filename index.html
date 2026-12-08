@@ -180,7 +180,7 @@ const PROJECTS=[["p01","ปรับปรุงภูมิทัศน์ห�
 const sig=p=>{let h=2166136261;for(const c of 'cmr-link|'+p){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).padStart(7,'0').slice(-5)};
 function linkInfo(){
   let c='',k='';try{const q=new URLSearchParams(location.search);c=q.get('p')||'';k=q.get('k')||''}catch(e){}
-  if(!c){const h=location.hash.slice(1);if(h.includes('=')){const q=new URLSearchParams(h);c=q.get('p')||'';k=q.get('k')||''}else c=h}
+  if(!c){const h=location.hash.slice(1);const m=h.match(/^(p\d{2})-([a-z0-9]{5})$/i);if(m){c=m[1];k=m[2]}else if(h.includes('=')){const q=new URLSearchParams(h);c=q.get('p')||'';k=q.get('k')||''}else c=h}
   c=c.toLowerCase().trim();k=k.trim();
   if(!c)return {why:'none'};if(!PROJECTS.some(x=>x[0]===c))return {why:'unknown'};
   if(k)return k===sig(c)?{c,ok:1}:{why:'bad'};return {c,legacy:1};
