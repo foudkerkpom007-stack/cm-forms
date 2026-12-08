@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายงานผู้รับจ้างประจำวัน</title>
+<meta name="claude:search" content="ฟอร์มรายงานประจำวันบนมือถือสำหรับหน้างานก่อสร้าง แตะนับคนงาน เครื่องจักร เที่ยวรถ ใส่ปริมาณงานและตำแหน่ง กม. แล้วส่งข้อความเข้า LINE ผู้ควบคุมงาน มีปุ่มส่งลิงก์ฟอร์มที่เลือกโครงการไว้แล้วให้หน้างาน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday field form for a foreman on a phone in the sun: big, plain, few words
+   IDEA the foreman's pocket tally card: tap and count, almost no typing
+   PICTURE the live day tally in the sticky foot bar that turns into the LINE message
+   COLOUR river teal band, white paper, LINE green for send, safety orange for warnings
+   TYPE IBM Plex Sans Thai 700 + Sarabun 17px
+   LAYOUT one column up to 640px, sticky send bar at the foot */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#111518);--panel:light-dark(#fff,#1b2125);--ink:light-dark(#111,#eef1f2);--mut:light-dark(#555e64,#9aa6ad);--line:light-dark(#d6d2c8,#2f383e);--river:#0f5560;--soft:light-dark(#dcecee,#173a40);--acc:#d9480f;--line-g:#06c755}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"IBM Plex Sans Thai",Sarabun,sans-serif}
+.top{background:var(--river);color:#fff;padding:16px 16px 14px}
+.top h1{font-size:clamp(24px,6vw,32px);line-height:1.15;margin:0 0 10px}
+.col{max-width:640px;margin:0 auto}
+.top select,.top input{background:#0b3f47;color:#fff;border-color:#3d7f88}
+[hidden]{display:none!important}
+.lock{display:flex;justify-content:space-between;gap:8px;align-items:center;font:600 18px/1.3 "IBM Plex Sans Thai",Sarabun,sans-serif;margin-bottom:8px}
+.top button{min-height:40px;background:#0b3f47;color:#fff;border-color:#3d7f88;font-size:15px;flex:none}
+.top #by{margin-top:8px}
+.hd.one{grid-template-columns:minmax(0,1fr)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 10.5em;gap:8px}
+main{padding:12px 12px 150px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:20px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+h2 small{font:400 16px Sarabun,sans-serif;color:var(--mut)}
+select,input,textarea,button{font:inherit;font-size:17px}
+select,input,textarea{width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+textarea{min-height:60px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{min-height:48px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
+button:active{transform:translateY(1px)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seg button.on,.tog button.on,.per button.on{background:var(--river);color:#fff;border-color:var(--river)}
+.per{display:grid;grid-template-columns:3em repeat(2,minmax(0,1fr)) 6.5em;gap:6px;align-items:center;margin-top:6px}
+.per input{text-align:right}
+.lvl{display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:8px;align-items:center;margin-top:10px}
+.lvl input{text-align:right}
+.mut{color:var(--mut);font-size:15px}
+.cnt{display:grid;grid-template-columns:minmax(0,1fr) 52px 2.6em 52px;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.cnt:last-child{border-bottom:0}
+.cnt b{text-align:center;font:700 24px "IBM Plex Sans Thai",sans-serif;font-variant-numeric:tabular-nums}
+.cnt.z span,.cnt.z b{color:var(--mut)}
+.cnt button{font-size:24px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.chips button{border-radius:24px;font-weight:600;font-size:16px;background:var(--soft);border-color:transparent}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:8px}
+.work{border:2px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.work.ok{border-color:var(--river)}
+.wh{display:flex;justify-content:space-between;gap:8px;align-items:center;font:700 18px "IBM Plex Sans Thai",sans-serif;margin-bottom:6px}
+.wh button{min-height:40px;font-size:15px;font-family:Sarabun,sans-serif}
+.tog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.tog button{min-height:40px;font-size:15px}
+.qty{display:grid;grid-template-columns:minmax(0,1fr) 5em;gap:6px;align-items:center}
+.qty input{font:700 22px "IBM Plex Sans Thai",sans-serif;text-align:right}
+.trip{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:6px;align-items:center;text-align:center}
+.trip b{font:700 26px "IBM Plex Sans Thai",sans-serif}
+.trip button{font-size:24px;padding:0}
+.per-trip{display:grid;grid-template-columns:auto 5.5em auto;gap:6px;align-items:center;margin-top:6px;font-size:15px;color:var(--mut)}
+.per-trip input{text-align:right;min-height:42px}
+.res{margin-top:6px;font-size:16px}
+.km{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;margin-top:8px;font-size:15px;color:var(--mut)}
+.km input{min-height:44px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:4}
+.bar .col{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.sum{font-size:15px;line-height:1.3}.sum b{font:700 18px "IBM Plex Sans Thai",sans-serif}
+a.send{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:10px;background:var(--line-g);color:#fff;font:700 18px "IBM Plex Sans Thai",sans-serif;text-decoration:none;white-space:nowrap}
+.warn{color:var(--acc);font-size:16px;margin:2px 0}
+.sent{color:var(--river);font-weight:600}
+pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px;font:15px/1.5 Sarabun,sans-serif;margin:8px 0;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+details summary{cursor:pointer;min-height:40px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5;max-width:90vw}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:420px){.hd{grid-template-columns:minmax(0,1fr)}.bar .col{grid-template-columns:minmax(0,1fr) auto}.bar #copy{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="col">
+  <h1>รายงานประจำวันผู้รับจ้าง</h1>
+  <div class="lock" id="lock" hidden><span id="lockName"></span><button id="unlock" type="button">เปลี่ยนโครงการ</button></div>
+  <div class="hd"><select id="proj" aria-label="โครงการ"></select><input id="date" type="date" aria-label="วันที่"></div>
+  <input id="by" placeholder="ชื่อผู้รายงาน (ใส่ครั้งเดียว)" aria-label="ชื่อผู้รายงาน" autocomplete="name">
+</div></header>
+
+<main class="col">
+  <section class="card">
+    <h2>อากาศวันนี้ <small id="sentNote"></small></h2>
+    <div class="seg"><button id="allDry">ไม่ตกทั้งวัน</button><button id="allRain">ฝนตกทั้งวัน</button></div>
+    <div class="lvl"><span>ระดับน้ำ (ม.)</span><input id="lvl" inputmode="decimal" placeholder="เช่น 2.50"></div>
+    <details id="perBox"><summary>แยกเช้า/บ่าย/ค่ำ</summary><div id="wx"></div></details>
+  </section>
+
+  <section class="card">
+    <h2>คนงาน <small id="manT"></small></h2>
+    <div id="man"></div>
+    <div class="add"><input id="manNew" placeholder="ตำแหน่งอื่น"><button data-new="man">เพิ่ม</button></div>
+  </section>
+
+  <section class="card">
+    <h2>เครื่องจักร <small id="eqT"></small></h2>
+    <div id="eq"></div>
+    <div class="add"><input id="eqNew" placeholder="เครื่องจักรอื่น"><button data-new="eq">เพิ่ม</button></div>
+  </section>
+
+  <section class="card">
+    <h2>งานวันนี้ <button id="same" style="min-height:40px;font-size:15px">เหมือนเมื่อวาน</button></h2>
+    <div class="chips" id="chips"></div>
+    <div id="work"></div>
+    <div class="add"><input id="workNew" placeholder="งานอื่น พิมพ์ชื่องาน"><button data-new="work">เพิ่ม</button></div>
+  </section>
+
+  <section class="card">
+    <h2>ปัญหา <small>ถ้ามี</small></h2>
+    <textarea id="prob" placeholder="เช่น น้ำขึ้นสูง รถหินเข้าไม่ได้ ของยังไม่มา"></textarea>
+    <details><summary>งานอื่น / ขอให้ผู้ควบคุมงานช่วย</summary>
+      <textarea id="other" placeholder="งานอื่นที่ทำ" style="margin-bottom:6px"></textarea>
+      <textarea id="fix" placeholder="ต้องการให้ช่วยเรื่องอะไร"></textarea>
+    </details>
+  </section>
+
+  <section class="card" id="out">
+    <h2>ข้อความที่จะส่ง</h2>
+    <div id="warns"></div>
+    <pre id="msg"></pre>
+    <p class="mut">ส่งรูปถ่ายหน้างานตามในแชทเดียวกันได้เลย บรรทัด CMR1 ท้ายข้อความเป็นรหัสให้ผู้ควบคุมงาน อย่าลบ ข้อมูลเก็บในเครื่องนี้เท่านั้น</p>
+    <button id="reset" style="width:100%">ล้างงานวันนี้</button>
+  </section>
+
+  <section class="card">
+    <details id="shareD"><summary>ผู้ควบคุมงาน: ส่งลิงก์ฟอร์มนี้ให้หน้างาน</summary>
+      <p class="mut">เลือกโครงการ แล้วส่งเข้า LINE กลุ่มหน้างาน คนที่เปิดลิงก์จะได้ฟอร์มที่เลือกโครงการไว้แล้ว ไม่ต้องเลือกเอง</p>
+      <select id="shareP" aria-label="โครงการที่จะส่งลิงก์"></select>
+      <pre id="shareMsg"></pre>
+      <p class="warn" id="shareWarn"></p>
+      <div class="seg"><a class="send" id="shareLine" href="https://line.me/R/" target="_blank" rel="noopener">ส่งลิงก์ทาง LINE</a><button id="shareCopy">คัดลอกลิงก์</button></div>
+    </details>
+  </section>
+</main>
+
+<div class="bar"><div class="col">
+  <div class="sum" id="sum"></div>
+  <button id="copy">คัดลอก</button>
+  <a class="send" id="send" href="https://line.me/R/" target="_blank" rel="noopener">ส่ง LINE</a>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const PROJECTS=[["p01","ปรับปรุงภูมิทัศน์หนองหน่อง-หนองดุม ยางสีสุราช","สสผ.458/2568"],["p02","เขื่อนชี บ้านเชียงส่ง ม.8 เลิงใต้ 375 ม.","สสผ.227/2568"],["p03","เขื่อนชี ดินดำพัฒนา ม.11 เกิ้ง ระยะ 2 836 ม.","128/2566"],["p04","เขื่อนชี ม.11 เกิ้ง ระยะ 3 ≥850 ม.","319/2566"],["p05","เขื่อนชี ต.หนองบัว โกสุมพิสัย 638 ม.","84/2567"],["p06","เขื่อนชี ม.7 ลาดพัฒนา ≥900 ม.","93/2567"],["p07","เขื่อนชี บ้านกุดเวียน ม.2 ท่าตูม 368 ม.","สสผ.153/2568"],["p08","เขื่อนห้วยคะคาง บ้านท่าตูม ม.3 490 ม.","สสผ.138/2568"],["p09","เขื่อนชี บ้านใคร่นุ่น ท่าขอนยาง 415 ม.","สสผ.93/2568"],["p10","เขื่อนชี บ้านวังไผ่ ม.7 ลาดพัฒนา 785 ม.","59/2566"],["p11","เขื่อนชี ม.8 หัวขวาง 313 ม.","สสผ.88/2568"],["p12","เขื่อนชี บ้านกุดหัวช้าง ม.11 ขามเรียง 705 ม.","สสผ.70/2568"],["p13","เขื่อนชี ม.17 เขวาใหญ่ 540 ม.","สสผ.84/2568"],["p14","เขื่อนชี ม.9 เขวาใหญ่ 375 ม.","สสผ.383/2567"],["p15","เขื่อนชี ม.7-8 เกิ้ง 367 ม.","สสผ.301/2567"],["p16","เขื่อนน้ำพอง ม.4 บึงเนียม ขอนแก่น 540 ม.","สสผ.261/2567"],["p17","ปรับปรุงภูมิทัศน์ชุมชนกันทรวิชัย","203/2567"]];
+const ARTIFACT='https://claude.ai/artifact/Xh876gkcopZNopPxa893jr';
+const BASE=/(^|\.)github\.io$/.test(location.hostname)?location.origin+location.pathname:ARTIFACT;
+const linkOf=p=>BASE+'#'+p;
+const pickP=()=>{let c='';try{c=new URLSearchParams(location.search).get('p')||''}catch(e){}c=(c||location.hash.replace('#','')).toLowerCase();return PROJECTS.some(x=>x[0]===c)?c:''};
+const MAN=["วิศวกร","โฟร์แมน","ช่างสำรวจ","คนขับรถ/เครื่องจักร","ช่างเหล็ก","ช่างไม้","ช่างปูน","กรรมกร"];
+const EQ=["แบ๊คโฮ","รถบรรทุก","ปั้นจั่น","รถบดอัด","รถโม่คอนกรีต","เครื่องตอกเสาเข็ม","เรือ/โป๊ะ"];
+/* name, unit, can count truck trips, default per trip */
+const WORK=[["นำหินใหญ่เข้า","ลบ.ม.",1,10],["งานขุดดิน","ลบ.ม.",0,0],["งานถมดิน/บดอัด","ลบ.ม.",1,10],["ตอกเสาเข็ม","ต้น",0,0],["เรียงหิน/ทิ้งหิน","ลบ.ม.",0,0],["เทคอนกรีต","ลบ.ม.",1,5],["ผูกเหล็ก","กก.",0,0],["ตั้งแบบ","ตร.ม.",0,0],["ปูแผ่นใยสังเคราะห์","ตร.ม.",0,0],["ติดตั้งท่อระบายน้ำ","ม.",0,0]];
+const PER=["เช้า","บ่าย","ค่ำ"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:0};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const thDate=s=>{const [y,m,d]=s.split('-').map(Number);const M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];return d+' '+M[m-1]+' '+(y+543)};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const K={man:'m',eq:'e'};
+const total=a=>a.reduce((s,x)=>s+(+x[1]||0),0);
+const fmtQ=n=>Number(n).toLocaleString('th-TH',{maximumFractionDigits:2});
+
+let use=LS.get('cmr_use',{});
+let tripSize=LS.get('cmr_trip',{});
+let last=LS.get('cmr_last',null);
+const fresh=old=>({p:old?.p||'p02',d:today(),w:PER.map(()=>({r:0,l:''})),lvl:'',m:old?.m||MAN.slice(0,4).map(n=>[n,0]),e:old?.e||EQ.slice(0,3).map(n=>[n,0]),k:[],o:'',x:'',f:'',sent:''});
+let S=LS.get('cmr_state',null)||fresh(null);
+if(!Array.isArray(S.k)||!Array.isArray(S.w))S=fresh(S);
+if(S.d!==today()&&S.sent)S=fresh(S);
+const save=()=>LS.set('cmr_state',S);
+let LOCK=pickP();if(LOCK)S.p=LOCK;
+let BY=LS.get('cmr_by','');
+
+const qtyOf=w=>w.mode==='trip'?num(w.t)*num(w.tv):num(w.q);
+const locOf=w=>(w.a||w.b)?'กม.'+(w.a||'?')+(w.b?'–'+w.b:''):(w.l||'');
+
+$('proj').innerHTML=PROJECTS.map(p=>`<option value="${p[0]}">${esc(p[1])}</option>`).join('');
+$('shareP').innerHTML=$('proj').innerHTML;
+function rLock(){const p=PROJECTS.find(x=>x[0]===LOCK);$('lock').hidden=!p;$('proj').hidden=!!p;document.querySelector('.hd').classList.toggle('one',!!p);$('lockName').textContent=p?p[1]+' ('+p[2]+')':''}
+function rShare(){
+  const p=PROJECTS.find(x=>x[0]===$('shareP').value)||PROJECTS[0];
+  const m='ฟอร์มรายงานประจำวัน\n'+p[1]+' ('+p[2]+')\nกรอกทุกวันหลังเลิกงาน แล้วกดปุ่มเขียว "ส่ง LINE" ส่งเข้าแชทผู้ควบคุมงาน พร้อมรูปถ่ายหน้างาน\n'+linkOf(p[0]);
+  $('shareMsg').textContent=m;$('shareLine').href='https://line.me/R/share?text='+encodeURIComponent(m);
+  $('shareWarn').textContent=BASE===ARTIFACT?'ลิงก์ claude.ai เปิดได้เฉพาะคนที่ได้รับการแชร์ ก่อนส่ง ให้เปิดแชร์แบบใครมีลิงก์ก็เปิดได้ที่หน้า artifact หรือใช้ลิงก์ GitHub Pages แทน':'';
+}
+
+function rWx(){
+  const all=S.w.every(w=>w.r)?'rain':S.w.every(w=>!w.r)?'dry':'';
+  $('allDry').className=all==='dry'?'on':'';$('allRain').className=all==='rain'?'on':'';
+  $('wx').innerHTML=S.w.map((w,i)=>`<div class="per"><b>${PER[i]}</b><button data-r="${i}" data-v="0" class="${w.r?'':'on'}">ไม่ตก</button><button data-r="${i}" data-v="1" class="${w.r?'on':''}">ฝนตก</button><input data-l="${i}" inputmode="decimal" value="${esc(w.l)}" aria-label="ระดับน้ำ${PER[i]}"></div>`).join('');
+  if(!all)$('perBox').open=true;
+}
+function rCnt(k){const a=S[K[k]];$(k).innerHTML=a.map((x,i)=>`<div class="cnt ${+x[1]?'':'z'}"><span>${esc(x[0])}</span><button data-k="${k}" data-i="${i}" data-s="-1" aria-label="ลด ${esc(x[0])}">−</button><b>${+x[1]||0}</b><button data-k="${k}" data-i="${i}" data-s="1" aria-label="เพิ่ม ${esc(x[0])}">+</button></div>`).join('');$(k+'T').textContent='รวม '+total(a)+(k==='man'?' คน':' คัน')}
+function rChips(){
+  const have=new Set(S.k.map(w=>w.n));
+  const list=WORK.map((w,i)=>({w,i,u:use[w[0]]||0})).sort((a,b)=>b.u-a.u||a.i-b.i).filter(x=>!have.has(x.w[0]));
+  $('chips').innerHTML=list.map(x=>`<button data-w="${x.i}">+ ${esc(x.w[0])}</button>`).join('');
+}
+function rWork(){
+  $('work').innerHTML=S.k.map((w,i)=>{const q=qtyOf(w);return `<div class="work ${q>0?'ok':''}"><div class="wh"><span>${esc(w.n)}</span><button data-dw="${i}">ลบ</button></div>
+  ${w.canTrip?`<div class="tog"><button data-mode="${i}" data-v="trip" class="${w.mode==='trip'?'on':''}">นับเที่ยวรถ</button><button data-mode="${i}" data-v="qty" class="${w.mode!=='trip'?'on':''}">ใส่ปริมาณ</button></div>`:''}
+  ${w.mode==='trip'?`<div class="trip"><button data-t="${i}" data-s="-1" aria-label="ลดเที่ยว">−</button><div><b>${num(w.t)}</b> <span class="mut">เที่ยว</span></div><button data-t="${i}" data-s="1" aria-label="เพิ่มเที่ยว">+</button></div>
+   <div class="per-trip"><span>เที่ยวละ</span><input data-tv="${i}" inputmode="decimal" value="${esc(w.tv)}" aria-label="ปริมาณต่อเที่ยว"><span>${esc(w.u)}</span></div>
+   <div class="res">รวม <b>${fmtQ(q)}</b> ${esc(w.u)}</div>`
+  :`<div class="qty"><input data-wq="${i}" inputmode="decimal" value="${esc(w.q)}" placeholder="0" aria-label="ปริมาณ ${esc(w.n)}"><input data-wu="${i}" value="${esc(w.u)}" aria-label="หน่วย"></div>`}
+  <div class="km"><span>กม.</span><input data-a="${i}" inputmode="decimal" value="${esc(w.a)}" placeholder="0+000" aria-label="จาก กม."><span>ถึง</span><input data-b="${i}" inputmode="decimal" value="${esc(w.b)}" placeholder="0+050" aria-label="ถึง กม."></div></div>`}).join('')||'<p class="mut">แตะชื่องานด้านบนเพื่อเพิ่ม ถ้าวันนี้หยุดงาน ให้เขียนเหตุผลในช่องปัญหา</p>';
+  rChips();
+}
+
+function encode(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s)}
+function items(){return S.k.map(w=>({n:w.n,q:String(+qtyOf(w).toFixed(3)),u:w.u,l:locOf(w)}))}
+function message(){
+  const p=PROJECTS.find(x=>x[0]===S.p)||PROJECTS[0];const L=[];
+  L.push('รายงานประจำวันผู้รับจ้าง '+thDate(S.d));L.push(p[1]+' ('+p[2]+')');if(BY.trim())L.push('ผู้รายงาน: '+BY.trim());
+  const allR=S.w.every(w=>w.r),allD=S.w.every(w=>!w.r);
+  const lv=S.w.every(w=>w.l===S.w[0].l)?S.w[0].l:S.w.map(w=>w.l||'-').join('/');
+  L.push('อากาศ: '+(allD?'ไม่ตกทั้งวัน':allR?'ฝนตกทั้งวัน':S.w.map((w,i)=>PER[i]+(w.r?' ฝนตก':' ไม่ตก')).join(', '))+(lv?' · น้ำ '+lv+' ม.':''));
+  const ls=a=>a.filter(x=>+x[1]).map(x=>x[0]+' '+x[1]).join(', ')||'-';
+  L.push('คนงาน '+total(S.m)+' คน: '+ls(S.m));L.push('เครื่องจักร '+total(S.e)+' คัน: '+ls(S.e));
+  L.push('งานที่ทำ:');S.k.forEach((w,i)=>L.push((i+1)+'. '+w.n+' '+fmtQ(qtyOf(w))+' '+w.u+(w.mode==='trip'?' ('+num(w.t)+' เที่ยว)':'')+(locOf(w)?' '+locOf(w):'')));if(!S.k.length)L.push('- ไม่มี');
+  if(S.x)L.push('ปัญหา: '+S.x);if(S.o)L.push('งานอื่น: '+S.o);if(S.f)L.push('ขอให้ช่วย: '+S.f);
+  L.push('');L.push('CMR1:'+encode({v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f}));
+  return L.join('\n');
+}
+function rOut(){
+  const W=[];if(!BY.trim())W.push('ยังไม่ใส่ชื่อผู้รายงาน');if(S.k.some(w=>!(qtyOf(w)>0)))W.push('มีงานที่ยังไม่ใส่ปริมาณ');if(S.k.length&&!total(S.m))W.push('มีงานแต่ยังไม่ได้นับคนงาน');
+  if(S.w.some(w=>w.l===''))W.push('ยังไม่ใส่ระดับน้ำ');if(S.d>today())W.push('วันที่เป็นวันในอนาคต');
+  $('warns').innerHTML=W.map(w=>`<p class="warn">${esc(w)}</p>`).join('');const m=message();$('msg').textContent=m;
+  $('send').href='https://line.me/R/share?text='+encodeURIComponent(m);
+  $('sum').innerHTML=`<b>${total(S.m)}</b> คน · <b>${total(S.e)}</b> คัน · <b>${S.k.length}</b> งาน`+(W.length?`<br><span class="warn" style="font-size:14px">${esc(W[0])}</span>`:'');
+  $('sentNote').textContent=S.sent?'ส่งแล้ว '+S.sent:'';$('sentNote').className=S.sent?'sent':'';
+  $('same').hidden=!(last&&Array.isArray(last.k)&&last.k.length);save();
+}
+function all(){rLock();$('by').value=BY;$('shareP').value=S.p;rShare();$('proj').value=S.p;$('date').value=S.d;$('lvl').value=S.lvl||S.w[0].l||'';$('prob').value=S.x;$('other').value=S.o;$('fix').value=S.f;rWx();rCnt('man');rCnt('eq');rWork();rOut()}
+function markSent(){
+  const t=new Date();S.sent=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+  S.k.forEach(w=>{use[w.n]=(use[w.n]||0)+1;if(w.mode==='trip'&&num(w.tv))tripSize[w.n]=num(w.tv)});
+  LS.set('cmr_use',use);LS.set('cmr_trip',tripSize);last={p:S.p,k:S.k.map(w=>({...w}))};LS.set('cmr_last',last);rOut();
+}
+function addWork(name,unit,canTrip,tv){S.k.push({n:name,u:unit,q:'',canTrip:!!canTrip,mode:canTrip?'trip':'qty',t:0,tv:tripSize[name]??tv??0,a:'',b:''})}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='allDry'||b.id==='allRain'){S.w.forEach(w=>w.r=b.id==='allRain'?1:0);rWx();rOut()}
+  if(d.r!==undefined){S.w[d.r].r=+d.v;rWx();rOut()}
+  if(d.s&&d.k){const x=S[K[d.k]][d.i];x[1]=Math.max(0,(+x[1]||0)+ +d.s);rCnt(d.k);rOut()}
+  if(d.t!==undefined){const w=S.k[d.t];w.t=Math.max(0,num(w.t)+ +d.s);rWork();rOut()}
+  if(d.mode!==undefined){S.k[d.mode].mode=d.v;rWork();rOut()}
+  if(d.w!==undefined){const w=WORK[d.w];addWork(w[0],w[1],w[2],w[3]);rWork();rOut();if(!w[2]){const ins=$('work').querySelectorAll('[data-wq]');ins[ins.length-1]?.focus()}}
+  if(d.dw!==undefined){S.k.splice(d.dw,1);rWork();rOut()}
+  if(d.new){const inp=$(d.new+'New');const v=inp.value.trim();if(!v)return;if(d.new==='work')addWork(v,'',0,0);else S[K[d.new]].push([v,1]);inp.value='';d.new==='work'?rWork():rCnt(d.new);rOut()}
+  if(b.id==='same'&&last){S.k=last.k.map(w=>({...w,q:'',t:0}));if(last.p)S.p=last.p;all();toast('ดึงรายการงานล่าสุดแล้ว ใส่ปริมาณของวันนี้')}
+  if(b.id==='unlock'){LOCK='';rLock();$('proj').focus()}
+  if(b.id==='shareCopy'){try{await navigator.clipboard.writeText(linkOf($('shareP').value));toast('คัดลอกลิงก์แล้ว')}catch(err){toast('คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก')}}
+  if(b.id==='copy'){rOut();try{await navigator.clipboard.writeText(message());markSent();toast('คัดลอกแล้ว ไปวางในแชท LINE ผู้ควบคุมงาน')}catch(err){$('out').scrollIntoView();toast('คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก')}}
+  if(b.id==='reset'){if(b.dataset.arm){S=fresh(S);all();delete b.dataset.arm;b.textContent='ล้างงานวันนี้';toast('ล้างแล้ว คนและเครื่องจักรยังอยู่')}else{b.dataset.arm=1;b.textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{delete b.dataset.arm;b.textContent='ล้างงานวันนี้'},4000)}}
+});
+$('send').addEventListener('click',()=>{rOut();markSent();toast('กำลังเปิด LINE เลือกแชทผู้ควบคุมงาน')});
+document.addEventListener('input',e=>{
+  const t=e.target,d=t.dataset;
+  if(t.id==='by'){BY=t.value;LS.set('cmr_by',BY)}
+  else if(t.id==='lvl'){S.lvl=t.value;S.w.forEach(w=>w.l=t.value);$('wx').querySelectorAll('[data-l]').forEach(x=>x.value=t.value)}
+  else if(d.l!==undefined)S.w[d.l].l=t.value;
+  else if(d.wq!==undefined){S.k[d.wq].q=t.value;t.closest('.work').classList.toggle('ok',num(t.value)>0)}
+  else if(d.wu!==undefined)S.k[d.wu].u=t.value;
+  else if(d.tv!==undefined){S.k[d.tv].tv=t.value;const w=S.k[d.tv];t.closest('.work').querySelector('.res').innerHTML='รวม <b>'+esc(fmtQ(qtyOf(w)))+'</b> '+esc(w.u)}
+  else if(d.a!==undefined)S.k[d.a].a=t.value;else if(d.b!==undefined)S.k[d.b].b=t.value;
+  else if(t.id==='other')S.o=t.value;else if(t.id==='prob')S.x=t.value;else if(t.id==='fix')S.f=t.value;
+  else return;rOut();
+});
+$('proj').addEventListener('change',e=>{S.p=e.target.value;rOut()});
+$('shareP').addEventListener('change',rShare);
+window.addEventListener('hashchange',()=>{const c=pickP();if(c){LOCK=c;S.p=c;all()}});
+$('date').addEventListener('change',e=>{if(e.target.value){S.d=e.target.value;S.sent='';rOut()}});
+all();
+}
+</script>
+</body>
+</html>
