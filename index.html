@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>แบบรายงานประจำวันผู้รับจ้าง · งานควบคุมการก่อสร้างเขื่อนป้องกันตลิ่ง</title>
-<meta name="description" content="แบบรายงานประจำวันสำหรับผู้รับจ้างส่งถึงผู้ควบคุมงาน กรอกบนมือถือ ส่งทาง LINE ข้อมูลไม่ถูกเก็บบนเซิร์ฟเวอร์">
-<meta property="og:title" content="แบบรายงานประจำวันผู้รับจ้าง">
+<title>รายงานประจำวัน · งานควบคุมการก่อสร้างเขื่อนป้องกันตลิ่ง</title>
+<meta name="description" content="รายงานประจำวันงานเขื่อนป้องกันตลิ่ง กรอกบนมือถือ ส่งทาง LINE">
+<meta property="og:title" content="รายงานประจำวัน">
 <meta property="og:description" content="งานควบคุมการก่อสร้างเขื่อนป้องกันตลิ่ง · กรอกบนมือถือ ส่งให้ผู้ควบคุมงานทาง LINE">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0f5560">
@@ -29,15 +29,30 @@ h1,h2,.big{font-family:"IBM Plex Sans Thai",Sarabun,sans-serif}
 .top{background:var(--river);color:#fff;padding:16px 16px 14px}
 .top h1{font-size:clamp(24px,6vw,32px);line-height:1.15;margin:0 0 10px}
 .col{max-width:640px;margin:0 auto}
-.top select,.top input{background:#0b3f47;color:#fff;border-color:#3d7f88}
+.top input{background:#0b3f47;color:#fff;border-color:#3d7f88}
+.top .lab{display:block;font-size:14px;opacity:.85;font-weight:400;font-family:Sarabun,sans-serif}
+.lock .ct{display:block;font:400 15px Sarabun,sans-serif;opacity:.9}
+.bad{background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:18px;margin:16px auto}
+.bad h2{color:var(--acc)}
+.req{color:var(--acc);font:600 14px Sarabun,sans-serif}
+.chips button.rec{background:var(--river);color:#fff}
+.tog.parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.catrow{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.catrow button{min-height:44px;border-radius:24px;font-weight:600;font-size:16px;background:var(--soft);border-color:transparent}
+.catrow button.on{background:var(--river);color:#fff}
+.chips.sub{margin:0 0 4px;padding-left:8px;border-left:3px solid var(--river)}
+.chips .lab{width:100%;font-size:14px;color:var(--mut);margin:2px 0 -2px}
+.chk{list-style:none;padding:0;margin:0 0 8px}.chk li{padding:3px 0;font-size:16px}.chk li.no{color:var(--acc);font-weight:600}.chk li.ok{color:var(--mut)}.chk li.tip{color:var(--mut)}
+h2 .no{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--river);color:#fff;font-size:15px;margin-right:8px;flex:none}
+h2 .t{display:flex;align-items:center;flex:1}
+label.f{display:block;margin-top:8px}label.f>span{display:block;font-size:15px;color:var(--mut)}
+.ver{text-align:center;color:var(--mut);font-size:13px;margin:8px 0 0}
 [hidden]{display:none!important}
-.lock{display:flex;justify-content:space-between;gap:8px;align-items:center;font:600 18px/1.3 "IBM Plex Sans Thai",Sarabun,sans-serif;margin-bottom:8px}
+.lock{display:block;background:#0b3f47;border:1px solid #3d7f88;border-radius:10px;padding:10px 12px;font:600 19px/1.3 "IBM Plex Sans Thai",Sarabun,sans-serif}
 .top button{min-height:40px;background:#0b3f47;color:#fff;border-color:#3d7f88;font-size:15px;flex:none}
-.top #by{margin-top:8px}
 .top .org{margin:-6px 0 10px;font-size:15px;opacity:.9}
 .top .eyebrow{font-size:14px;letter-spacing:.02em;opacity:.85;margin:0 0 2px}
-.hd.one{grid-template-columns:minmax(0,1fr)}
-.hd{display:grid;grid-template-columns:minmax(0,1fr) 10.5em;gap:8px}
+.hd{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:8px;margin-top:8px}
 main{padding:12px 12px 150px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 h2{font-size:20px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -78,7 +93,7 @@ button:active{transform:translateY(1px)}
 .per-trip{display:grid;grid-template-columns:auto 5.5em auto;gap:6px;align-items:center;margin-top:6px;font-size:15px;color:var(--mut)}
 .per-trip input{text-align:right;min-height:42px}
 .res{margin-top:6px;font-size:16px}
-.km{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;margin-top:8px;font-size:15px;color:var(--mut)}
+.km{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center;margin-top:8px;font-size:15px;color:var(--mut)}
 .km input{min-height:44px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:4}
 .bar .col{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
@@ -97,62 +112,67 @@ details summary{cursor:pointer;min-height:40px;font-weight:600}
 </head>
 <body>
 <header class="top"><div class="col">
-  <p class="eyebrow">แบบรายงานหน้างาน</p>
-  <h1>รายงานประจำวันผู้รับจ้าง</h1>
-  <p class="org">งานควบคุมการก่อสร้างเขื่อนป้องกันตลิ่ง · ส่งถึงผู้ควบคุมงานทาง LINE</p>
-  <div class="lock" id="lock" hidden><span id="lockName"></span><button id="unlock" type="button">เปลี่ยนโครงการ</button></div>
+  <h1>รายงานประจำวัน</h1>
+  <p class="org">งานควบคุมการก่อสร้างเขื่อนป้องกันตลิ่ง</p>
+  <div class="lock" id="lock" hidden><span class="lab">โครงการ</span><span id="lockName"></span><span class="ct" id="lockCt"></span></div>
+  <div id="head" hidden>
   <div class="warn" id="prev" hidden><span id="prevTxt"></span> <button id="prevUse" type="button">เปิดมาส่ง</button> <button id="prevDrop" type="button">ทิ้ง</button></div>
-  <div class="hd"><select id="proj" aria-label="โครงการ"></select><input id="date" type="date" aria-label="วันที่"></div>
-  <input id="by" placeholder="ชื่อผู้รายงาน (ใส่ครั้งเดียว)" aria-label="ชื่อผู้รายงาน" autocomplete="name">
+  <div class="hd"><label><span class="lab">วันที่รายงาน</span><input id="date" type="date"></label><label><span class="lab">ชื่อผู้รายงาน</span><input id="by" placeholder="ใส่ครั้งเดียว เครื่องจำไว้" autocomplete="name"></label></div>
+  </div>
 </div></header>
 
-<main class="col">
+<div class="col bad" id="badLink" hidden>
+  <h2 id="badH">ลิงก์นี้ใช้ไม่ได้</h2>
+  <p>แบบรายงานนี้ต้องเปิดจาก<b>ลิงก์ของโครงการ</b>ที่ผู้ควบคุมงานส่งให้ทาง LINE เท่านั้น เลือกหรือเปลี่ยนโครงการเองไม่ได้</p>
+  <p id="badWhy"></p>
+</div>
+<main class="col" id="form" hidden>
   <section class="card">
-    <h2>อากาศวันนี้ <small id="sentNote"></small></h2>
+    <h2><span class="t"><span class="no">1</span>สภาพอากาศและระดับน้ำ <span class="req">&nbsp;*จำเป็น</span></span> <small id="sentNote"></small></h2>
     <div class="seg"><button id="allDry">ไม่ตกทั้งวัน</button><button id="allRain">ฝนตกทั้งวัน</button></div>
     <div class="lvl"><span>ระดับน้ำ (ม.)</span><input id="lvl" inputmode="decimal" placeholder="เช่น 2.50"></div>
-    <details id="perBox"><summary>แยกเช้า/บ่าย/ค่ำ</summary><div id="wx"></div></details>
+    <details id="perBox"><summary>แยกช่วงเวลา เช้า / บ่าย / ค่ำ</summary><div id="wx"></div></details>
   </section>
 
   <section class="card">
-    <h2>บุคลากร <small id="manT"></small></h2>
+    <h2><span class="t"><span class="no">2</span>บุคลากร <span class="req">&nbsp;*</span></span> <small id="manT"></small></h2>
     <div id="man"></div>
     <div class="add"><input id="manNew" placeholder="ตำแหน่งอื่น"><button data-new="man">เพิ่ม</button></div>
   </section>
 
   <section class="card">
-    <h2>เครื่องจักร <small id="eqT"></small></h2>
+    <h2><span class="t"><span class="no">3</span>เครื่องจักร <span class="req">&nbsp;*</span></span> <small id="eqT"></small></h2>
     <div id="eq"></div>
     <div class="add"><input id="eqNew" placeholder="เครื่องจักรอื่น"><button data-new="eq">เพิ่ม</button></div>
   </section>
 
   <section class="card">
-    <h2>งานวันนี้ <button id="same" style="min-height:40px;font-size:15px">เหมือนเมื่อวาน</button></h2>
+    <h2><span class="t"><span class="no">4</span>ผลงานวันนี้ <span class="req">&nbsp;*</span></span> <button id="same" style="min-height:40px;font-size:15px">งานเดิมครั้งก่อน</button></h2>
+    <p class="mut" style="margin:0 0 4px">เลือกงานตามรายการ BOQ ใส่ปริมาณและ กม. ไม่มีงานให้เขียนเหตุในข้อ 5</p>
     <div class="chips" id="chips"></div>
     <div id="work"></div>
     <div class="add"><input id="workNew" placeholder="งานอื่น พิมพ์ชื่องาน"><button data-new="work">เพิ่ม</button></div>
+    <div class="docs" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+      <p class="mut" style="margin:0 0 6px"><b>รายงานประกอบที่ระบบ CM ต้องมี</b></p>
+      <label class="row" style="min-height:40px"><input type="checkbox" id="dPhoto" style="width:22px;min-height:22px"> ถ่ายรูปหน้างานวันนี้แล้ว (ส่งตามในแชทเดียวกัน) <span class="req">*</span></label>
+    </div>
   </section>
 
   <section class="card">
-    <h2>ปัญหา <small>ถ้ามี</small></h2>
-    <textarea id="prob" placeholder="เช่น น้ำขึ้นสูง รถหินเข้าไม่ได้ ของยังไม่มา"></textarea>
-    <details><summary>งานอื่น / ขอให้ผู้ควบคุมงานช่วย</summary>
-      <textarea id="other" placeholder="งานอื่นที่ทำ" style="margin-bottom:6px"></textarea>
-      <textarea id="fix" placeholder="ต้องการให้ช่วยเรื่องอะไร"></textarea>
-    </details>
+    <h2><span class="t"><span class="no">5</span>ปัญหาและงานอื่น</span> <small>ถ้ามี</small></h2>
+    <label class="f"><span>ปัญหา / งานอื่น / ขอให้ผู้ควบคุมงานช่วย</span><textarea id="prob" placeholder="เช่น น้ำขึ้นสูง รถหินเข้าไม่ได้ หรือระบุงานที่ทำนอกรายการ"></textarea></label>
   </section>
 
   <section class="card" id="out">
-    <h2>ข้อความที่จะส่ง</h2>
-    <div id="warns"></div>
+    <h2><span class="t"><span class="no">6</span>ตรวจและส่ง</span></h2>
+    <ul class="chk" id="warns"></ul>
     <pre id="msg"></pre>
-    <p class="mut">ส่งรูปถ่ายหน้างานตามในแชทเดียวกันได้เลย รหัสท้ายข้อความเป็นข้อมูลให้ผู้ควบคุมงาน อย่าลบ ข้อมูลเก็บในเครื่องนี้เท่านั้น</p>
     <button id="reset" style="width:100%">ล้างงานวันนี้</button>
   </section>
 
 </main>
 
-<div class="bar"><div class="col">
+<div class="bar" id="bar" hidden><div class="col">
   <div class="sum" id="sum"></div>
   <button id="copy">คัดลอก</button>
   <a class="send" id="send" href="https://line.me/R/" target="_blank" rel="noopener">ส่ง LINE</a>
@@ -161,13 +181,32 @@ details summary{cursor:pointer;min-height:40px;font-weight:600}
 
 <script>
 {
-const PROJECTS=[["p01","ปรับปรุงภูมิทัศน์หนองหน่อง-หนองดุม ยางสีสุราช","สสผ.458/2568"],["p02","เขื่อนชี บ้านเชียงส่ง ม.8 เลิงใต้ 375 ม.","สสผ.227/2568"],["p03","เขื่อนชี ดินดำพัฒนา ม.11 เกิ้ง ระยะ 2 836 ม.","128/2566"],["p04","เขื่อนชี ม.11 เกิ้ง ระยะ 3 ≥850 ม.","319/2566"],["p05","เขื่อนชี ต.หนองบัว โกสุมพิสัย 638 ม.","84/2567"],["p06","เขื่อนชี ม.7 ลาดพัฒนา ≥900 ม.","93/2567"],["p07","เขื่อนชี บ้านกุดเวียน ม.2 ท่าตูม 368 ม.","สสผ.153/2568"],["p08","เขื่อนห้วยคะคาง บ้านท่าตูม ม.3 490 ม.","สสผ.138/2568"],["p09","เขื่อนชี บ้านใคร่นุ่น ท่าขอนยาง 415 ม.","สสผ.93/2568"],["p10","เขื่อนชี บ้านวังไผ่ ม.7 ลาดพัฒนา 785 ม.","59/2566"],["p11","เขื่อนชี ม.8 หัวขวาง 313 ม.","สสผ.88/2568"],["p12","เขื่อนชี บ้านกุดหัวช้าง ม.11 ขามเรียง 705 ม.","สสผ.70/2568"],["p13","เขื่อนชี ม.17 เขวาใหญ่ 540 ม.","สสผ.84/2568"],["p14","เขื่อนชี ม.9 เขวาใหญ่ 375 ม.","สสผ.383/2567"],["p17","ปรับปรุงภูมิทัศน์ชุมชนกันทรวิชัย","203/2567"]];
-const pickP=()=>{let c='';try{c=new URLSearchParams(location.search).get('p')||''}catch(e){}c=(c||location.hash.replace('#','')).toLowerCase();return PROJECTS.some(x=>x[0]===c)?c:''};
+const PROJECTS=[["p01","ปรับปรุงภูมิทัศน์หนองหน่อง-หนองดุม ยางสีสุราช","สสผ.458/2568"],["p02","เขื่อนชี บ้านเชียงส่ง ม.8 เลิงใต้ 375 ม.","สสผ.227/2568"],["p03","เขื่อนชี ดินดำพัฒนา ม.11 เกิ้ง ระยะ 2 836 ม.","128/2566"],["p04","เขื่อนชี ม.11 เกิ้ง ระยะ 3 ≥850 ม.","319/2566"],["p05","เขื่อนชี ต.หนองบัว โกสุมพิสัย 638 ม.","84/2567"],["p06","เขื่อนชี ม.7 ลาดพัฒนา ≥900 ม.","93/2567"],["p07","เขื่อนชี บ้านกุดเวียน ม.2 ท่าตูม 368 ม.","สสผ.153/2568"],["p08","เขื่อนห้วยคะคาง บ้านท่าตูม ม.3 490 ม.","สสผ.138/2568"],["p09","เขื่อนชี บ้านใคร่นุ่น ท่าขอนยาง 415 ม.","สสผ.93/2568"],["p10","เขื่อนชี บ้านวังไผ่ ม.7 ลาดพัฒนา 785 ม.","59/2566"],["p11","เขื่อนชี ม.8 หัวขวาง 313 ม.","สสผ.88/2568"],["p12","เขื่อนชี บ้านกุดหัวช้าง ม.11 ขามเรียง 705 ม.","สสผ.70/2568"],["p13","เขื่อนชี ม.17 เขวาใหญ่ 540 ม.","สสผ.84/2568"],["p14","เขื่อนชี ม.9 เขวาใหญ่ 375 ม.","สสผ.383/2567"],["p17","ปรับปรุงภูมิทัศน์ชุมชนกันทรวิชัย","203/2567"],["p18","พัฒนาพื้นที่ชุมชนเมืองพยัคฆภูมิพิสัยและพื้นที่ต่อเนื่อง อ.พยัคฆภูมิพิสัย จ.มหาสารคาม","สสถ.447/2568"]];
+/* ลิงก์โครงการ: ?p=p02&k=<รหัสตรวจ> สร้างจากคอนโซลผู้ควบคุมงาน พิมพ์รหัสโครงการเองไม่ได้
+   ลิงก์เก่า #p02 (ไม่มี k) ใช้ได้เฉพาะเครื่องที่ยังไม่เคยเปิดโครงการใด หรือเคยเปิดโครงการนั้นแล้ว */
+const sig=p=>{let h=2166136261;for(const c of 'cmr-link|'+p){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).padStart(7,'0').slice(-5)};
+function linkInfo(){
+  let c='',k='';try{const q=new URLSearchParams(location.search);c=q.get('p')||'';k=q.get('k')||''}catch(e){}
+  if(!c){const h=location.hash.slice(1);const m=h.match(/^(p\d{2})-([a-z0-9]{5})$/i);if(m){c=m[1];k=m[2]}else if(h.includes('=')){const q=new URLSearchParams(h);c=q.get('p')||'';k=q.get('k')||''}else c=h}
+  c=c.toLowerCase().trim();k=k.trim();
+  if(!c)return {why:'none'};if(!PROJECTS.some(x=>x[0]===c))return {why:'unknown'};
+  if(k)return k===sig(c)?{c,ok:1}:{why:'bad'};return {c,legacy:1};
+}
+function pickP(){
+  const L=linkInfo();const known=(LS.get('cmr_known',[])||[]).filter(x=>PROJECTS.some(p=>p[0]===x));
+  pickP.known=known;pickP.why='';const keep=c=>{if(!known.includes(c))LS.set('cmr_known',[...known,c]);return c};
+  if(L.ok)return keep(L.c);
+  if(L.legacy){if(!known.length||known.includes(L.c))return keep(L.c);pickP.why='legacy';return ''}
+  if(L.why==='none'&&known.length===1)return known[0];
+  pickP.why=L.why;return '';
+}
 const MAN=["วิศวกร","โฟร์แมน","ช่างสำรวจ","คนขับรถ/เครื่องจักร","ช่างเหล็ก","ช่างไม้","ช่างปูน","กรรมกร"];
 const EQ=["แบ๊คโฮ","รถบรรทุก","ปั้นจั่น","รถบดอัด","รถโม่คอนกรีต","เครื่องตอกเสาเข็ม","เรือ/โป๊ะ"];
 /* name, unit, can count truck trips, default per trip */
-const WORK=[["นำหินใหญ่เข้า","ลบ.ม.",1,10],["งานขุดดิน","ลบ.ม.",0,0],["งานถมดิน/บดอัด","ลบ.ม.",1,10],["ตอกเสาเข็ม","ต้น",0,0],["เรียงหิน/ทิ้งหิน","ลบ.ม.",0,0],["เทคอนกรีต","ลบ.ม.",1,5],["ผูกเหล็ก","กก.",0,0],["ตั้งแบบ","ตร.ม.",0,0],["ปูแผ่นใยสังเคราะห์","ตร.ม.",0,0],["ติดตั้งท่อระบายน้ำ","ม.",0,0]];
+/* รายการงานตามชื่อ BOQ ในระบบ CM งานเขื่อนป้องกันตลิ่ง เรียงตามลำดับงาน: ชื่อ, หน่วย, นับเที่ยวรถได้, ปริมาณต่อเที่ยว, งานหลัก(แนะนำ) */
+const WORK=[["ขุดดิน/ตัดทางลำเลียง","ลบ.ม.",1,10,0],["นำหินใหญ่เข้า","ลบ.ม.",1,10,1],["ทิ้งหินตีนเขื่อน","ลบ.ม.",1,10,1],["นำเสาเข็มเข้า","ต้น",0,0,0],["ตอกเสาเข็ม","ต้น",0,0,1],["ทิ้งกล่องแมทเทรส","กล่อง",0,0,1],["นำแมทเทรสเข้า","กล่อง",0,0,0],["นำทรายเข้า","ลบ.ม.",1,10,1],["ถมทรายหน้าเขื่อน","ลบ.ม.",1,10,1],["ถมทรายหลังเขื่อน","ลบ.ม.",1,10,1],["ติดตั้งใยสังเคราะห์","ตร.ม.",0,0,1],["นำใยสังเคราะห์เข้า","ตร.ม.",0,0,0],["เรียงหินหน้าเขื่อน","ลบ.ม.",0,0,1],["ผูกเหล็ก","กก.",0,0,0],["ตั้งแบบหล่อ","ตร.ม.",0,0,0],["เทคอนกรีต","ลบ.ม.",1,5,1],["ดินถมกลับ","ลบ.ม.",1,10,0],["ติดตั้งราวกันตก","ม.",0,0,0],["ทางเท้า/ปูบล็อก","ตร.ม.",0,0,0],["ติดตั้งท่อระบายน้ำ","ม.",0,0,0],["นำวัสดุเข้า","รายการ",0,0,0],["งานเชื่อม","รายการ",0,0,0]];
 const PER=["เช้า","บ่าย","ค่ำ"];
+const PER_T=["เช้า 07:30–13:30","บ่าย 13:30–17:00","ค่ำ 17:30–07:00"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:0};
@@ -181,75 +220,119 @@ const fmtQ=n=>Number(n).toLocaleString('th-TH',{maximumFractionDigits:2});
 
 let use=LS.get('cmr_use',{});
 let tripSize=LS.get('cmr_trip',{});
-let last=LS.get('cmr_last',null);
+let LOCK='',last=null,S=null,PREV=null;
 const fresh=old=>({p:old?.p||'',pc:old?.pc||0,d:today(),w:PER.map(()=>({r:0,l:''})),lvl:'',m:old?.m||MAN.slice(0,4).map(n=>[n,0]),e:old?.e||EQ.slice(0,3).map(n=>[n,0]),k:[],o:'',x:'',f:'',sent:''});
-let S=LS.get('cmr_state',null)||fresh(null);
-if(!Array.isArray(S.k)||!Array.isArray(S.w))S=fresh(S);
-if(S.d!==today()){if(!S.sent&&(S.k.length||S.x||S.o))LS.set('cmr_prev',S);S=fresh(S)}
-let PREV=LS.get('cmr_prev',null);if(PREV&&(PREV.d>=today()||PREV.sent))PREV=null;
-if(!PROJECTS.some(x=>x[0]===S.p)||!S.pc)S.p='';
-const save=()=>LS.set('cmr_state',S);
-let LOCK=pickP();if(LOCK){S.p=LOCK;S.pc=1}
+/* เก็บข้อมูลแยกตามโครงการ เครื่องเดียวเปิดหลายลิงก์ได้ ข้อมูลไม่ปนกัน */
+const SK=p=>'cmr_state_'+p,PK=p=>'cmr_prev_'+p,LK=p=>'cmr_last_'+p;
+function openP(p){
+  LOCK=p;let st=LS.get(SK(p),null);
+  if(!st){const old=LS.get('cmr_state',null);if(old&&old.p===p){st=old;LS.set('cmr_state',null)}}
+  if(!st||!Array.isArray(st.k)||!Array.isArray(st.w))st=fresh(st);
+  if(st.d!==today()){if(!st.sent&&(st.k.length||st.x||st.o))LS.set(PK(p),{...st,p});st=fresh(st)}
+  st.p=p;st.pc=1;S=st;
+  PREV=LS.get(PK(p),null);if(PREV&&(PREV.d>=today()||PREV.sent||PREV.p!==p))PREV=null;
+  last=LS.get(LK(p),null);if(!last){const o=LS.get('cmr_last',null);if(o&&o.p===p)last=o}
+}
+const save=()=>{if(LOCK)LS.set(SK(LOCK),S)};
 let BY=LS.get('cmr_by','');
 
 const qtyOf=w=>w.mode==='trip'?num(w.t)*num(w.tv):num(w.q);
 const locOf=w=>(w.a||w.b)?'กม.'+(w.a||'?')+(w.b?'–'+w.b:''):(w.l||'');
 
-$('proj').innerHTML='<option value="">— เลือกโครงการ —</option>'+PROJECTS.map(p=>`<option value="${p[0]}">${esc(p[1])}</option>`).join('');
-function rLock(){const p=PROJECTS.find(x=>x[0]===LOCK);$('lock').hidden=!p;$('proj').hidden=!!p;document.querySelector('.hd').classList.toggle('one',!!p);$('lockName').textContent=p?p[1]+' ('+p[2]+')':''}
+function rLock(){
+  const p=PROJECTS.find(x=>x[0]===LOCK);for(const id of ['lock','head','form','bar'])$(id).hidden=!p;$('badLink').hidden=!!p;
+  $('lockName').textContent=p?p[1]:'';$('lockCt').textContent=p?'สัญญาเลขที่ '+p[2]:'';document.title=(p?p[1]+' · ':'')+'รายงานประจำวัน';
+  if(p)return;
+  const W={none:['ไม่มีรหัสโครงการในลิงก์','เปิดแบบรายงานจากลิงก์ที่ผู้ควบคุมงานส่งให้ทาง LINE'],unknown:['ไม่พบโครงการตามลิงก์','โครงการนี้อาจปิดรับรายงานแล้ว หรือพิมพ์ลิงก์ผิด ขอลิงก์ใหม่จากผู้ควบคุมงาน'],bad:['ลิงก์ไม่ถูกต้อง','ลิงก์ถูกแก้ไขหรือคัดลอกมาไม่ครบ ขอลิงก์ใหม่จากผู้ควบคุมงาน'],legacy:['ลิงก์รุ่นเก่า','เครื่องนี้ใช้กับโครงการอื่นอยู่แล้ว ลิงก์รุ่นเก่าเปิดโครงการเพิ่มไม่ได้ ขอลิงก์ใหม่จากผู้ควบคุมงาน']}[pickP.why||'none']||['ลิงก์นี้ใช้ไม่ได้',''];
+  $('badH').textContent=W[0];$('badWhy').textContent=W[1];
+}
 function rWx(){
   const all=S.w.every(w=>w.r)?'rain':S.w.every(w=>!w.r)?'dry':'';
   $('allDry').className=all==='dry'?'on':'';$('allRain').className=all==='rain'?'on':'';
-  $('wx').innerHTML=S.w.map((w,i)=>`<div class="per"><b>${PER[i]}</b><button data-r="${i}" data-v="0" class="${w.r?'':'on'}">ไม่ตก</button><button data-r="${i}" data-v="1" class="${w.r?'on':''}">ฝนตก</button><input data-l="${i}" inputmode="decimal" value="${esc(w.l)}" aria-label="ระดับน้ำ${PER[i]}"></div>`).join('');
+  $('wx').innerHTML=S.w.map((w,i)=>`<div class="per"><b title="${PER_T[i]}">${PER[i]}</b><button data-r="${i}" data-v="0" class="${w.r?'':'on'}">ไม่ตก</button><button data-r="${i}" data-v="1" class="${w.r?'on':''}">ฝนตก</button><input data-l="${i}" inputmode="decimal" value="${esc(w.l)}" aria-label="ระดับน้ำ${PER[i]}"></div>`).join('');
   if(!all)$('perBox').open=true;
 }
 function rCnt(k){const a=S[K[k]];$(k).innerHTML=a.map((x,i)=>`<div class="cnt ${+x[1]?'':'z'}"><span>${esc(x[0])}</span><button data-k="${k}" data-i="${i}" data-s="-1" aria-label="ลด ${esc(x[0])}">−</button><b>${+x[1]||0}</b><button data-k="${k}" data-i="${i}" data-s="1" aria-label="เพิ่ม ${esc(x[0])}">+</button><button class="rm" data-rm="${k}" data-i="${i}" aria-label="ลบแถว ${esc(x[0])}">ลบ</button></div>`).join('');$(k+'T').textContent='รวม '+total(a)+(k==='man'?' คน':' คัน')}
+let CAT=-1;
+const CATS=[["ขุดดินและดินถม",["ขุดดิน/ตัดทางลำเลียง","ดินถมกลับ"]],["หิน",["นำหินใหญ่เข้า","ทิ้งหินตีนเขื่อน","เรียงหินหน้าเขื่อน"]],["ทราย",["นำทรายเข้า","ถมทรายหน้าเขื่อน","ถมทรายหลังเขื่อน"]],["เสาเข็ม",["นำเสาเข็มเข้า","ตอกเสาเข็ม"]],["แมทเทรส",["นำแมทเทรสเข้า","ทิ้งกล่องแมทเทรส"]],["แผ่นใยสังเคราะห์",["ติดตั้งใยสังเคราะห์","นำใยสังเคราะห์เข้า"]],["คอนกรีต",["เทคอนกรีต","ผูกเหล็ก","ตั้งแบบหล่อ"]],["งานอื่น",["ติดตั้งราวกันตก","ทางเท้า/ปูบล็อก","ติดตั้งท่อระบายน้ำ","นำวัสดุเข้า","งานเชื่อม"]]];
 function rChips(){
-  const have=new Set(S.k.map(w=>w.n));
-  const list=WORK.map((w,i)=>({w,i,u:use[w[0]]||0})).sort((a,b)=>b.u-a.u||a.i-b.i).filter(x=>!have.has(x.w[0]));
-  $('chips').innerHTML=list.map(x=>`<button data-w="${x.i}">+ ${esc(x.w[0])}</button>`).join('');
+  const have=new Set(S.k.filter(w=>!PILE_N.includes(w.n)).map(w=>w.n));
+  const cats=CATS.map(([l,ns],i)=>`<button data-cat="${i}" class="${i===CAT?'on':''}" aria-expanded="${i===CAT}">${esc(l)}${ns.every(n=>have.has(n))?' ✓':''}</button>`).join('');
+  const items=CAT>=0?CATS[CAT][1].filter(n=>!have.has(n)).map(n=>{const i=WORK.findIndex(w=>w[0]===n);return `<button data-w="${i}" class="${WORK[i][4]?'rec':''}">+ ${esc(n)}</button>`}).join(''):'';
+  $('chips').innerHTML=`<div class="catrow">${cats}</div>`+(CAT>=0?`<div class="chips sub">${items||'<span class="mut">เพิ่มครบแล้วในหมวดนี้</span>'}</div>`:'');
 }
+/* งานคอนกรีต/เหล็ก/แบบ ต้องระบุชิ้นงานตามระบบ CM (ดูจากรายการที่บันทึกไว้: คาน บันได คันหิน บ่อพัก ระบายน้ำ แผง) */
+const PARTS=["คาน","บันได","คันหิน","บ่อพัก","ระบายน้ำ","แผง"];
+/* ชนิดและขนาดเสาเข็มตามที่บันทึกในระบบ CM (โครงการดินดำพัฒนา ม.11 เกิ้ง ระยะ 2) */
+const PILES=["0.22x0.22","0.26x0.26","A 0.30x0.50","B 0.30x0.30","C 0.30x0.30"];
+const PILE_N=["ตอกเสาเข็ม","นำเสาเข็มเข้า"];
+const SPEC={"เทคอนกรีต":PARTS,"ผูกเหล็ก":PARTS,"ตั้งแบบหล่อ":PARTS,"ตอกเสาเข็ม":PILES,"นำเสาเข็มเข้า":PILES,"ทิ้งกล่องแมทเทรส":["ขนาด 6.00x2.00x0.30 ม."]};
+const nm=w=>w.n+(w.part?' ('+w.part+')':'')+(PILE_N.includes(w.n)&&num(w.len)>0?' ยาว '+w.len+' ม.':'');
 function rWork(){
-  $('work').innerHTML=S.k.map((w,i)=>{const q=qtyOf(w);return `<div class="work ${q>0?'ok':''}"><div class="wh"><span>${esc(w.n)}</span><button data-dw="${i}">ลบ</button></div>
+  $('work').innerHTML=S.k.map((w,i)=>{const q=qtyOf(w);return `<div class="work ${q>0?'ok':''}"><div class="wh"><span>${esc(nm(w))}</span><button data-dw="${i}">ลบ</button></div>
+  ${SPEC[w.n]?`<div class="tog parts">${SPEC[w.n].map((p,j)=>`<button data-pi="${i}" data-pv="${j}" class="${w.part===p?'on':''}">${p}</button>`).join('')}</div>`:''}
+  ${PILE_N.includes(w.n)?`<div class="per-trip"><span>ความยาว</span><input data-plen="${i}" inputmode="decimal" value="${esc(w.len||'')}" placeholder="เช่น 12" aria-label="ความยาวเสาเข็ม"><span>ม.</span></div>`:''}
   ${w.canTrip?`<div class="tog"><button data-mode="${i}" data-v="trip" class="${w.mode==='trip'?'on':''}">นับเที่ยวรถ</button><button data-mode="${i}" data-v="qty" class="${w.mode!=='trip'?'on':''}">ใส่ปริมาณ</button></div>`:''}
   ${w.mode==='trip'?`<div class="trip"><button data-t="${i}" data-s="-1" aria-label="ลดเที่ยว">−</button><div><b>${num(w.t)}</b> <span class="mut">เที่ยว</span></div><button data-t="${i}" data-s="1" aria-label="เพิ่มเที่ยว">+</button></div>
    <div class="per-trip"><span>เที่ยวละ</span><input data-tv="${i}" inputmode="decimal" value="${esc(w.tv)}" aria-label="ปริมาณต่อเที่ยว"><span>${esc(w.u)}</span></div>
    <div class="res">รวม <b>${fmtQ(q)}</b> ${esc(w.u)}</div>`
   :`<div class="qty"><input data-wq="${i}" inputmode="decimal" value="${esc(w.q)}" placeholder="0" aria-label="ปริมาณ ${esc(w.n)}"><input data-wu="${i}" value="${esc(w.u)}" aria-label="หน่วย"></div>`}
-  <div class="km"><span>กม.</span><input data-a="${i}" inputmode="decimal" value="${esc(w.a)}" placeholder="0+000" aria-label="จาก กม."><span>ถึง</span><input data-b="${i}" inputmode="decimal" value="${esc(w.b)}" placeholder="0+050" aria-label="ถึง กม."></div></div>`}).join('')||'<p class="mut">แตะชื่องานด้านบนเพื่อเพิ่ม ถ้าวันนี้หยุดงาน ให้เขียนเหตุผลในช่องปัญหา</p>';
+  <div class="km"><span>ตำแหน่ง กม.</span><input data-a="${i}" value="${esc(w.a)}" placeholder="เช่น 0+100–0+150" aria-label="ตำแหน่ง กม."></div></div>`}).join('')||'<p class="mut">แตะชื่องานด้านบนเพื่อเพิ่ม ถ้าวันนี้หยุดงาน ให้เขียนเหตุผลในช่องปัญหา</p>';
   rChips();
 }
 
 function encode(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s)}
-function items(){return S.k.map(w=>({n:w.n,q:String(+qtyOf(w).toFixed(3)),u:w.u,l:locOf(w)}))}
+function items(){return S.k.map(w=>({n:nm(w),q:String(+qtyOf(w).toFixed(3)),u:w.u,l:locOf(w)}))}
+/* ที่เก็บรายงาน: ใส่ลิงก์ Apps Script (Web App) เมื่อตั้งค่าแล้ว ถ้าว่างจะใช้ LINE พร้อมรหัสตามเดิม */
+const SHEET_URL='https://script.google.com/macros/s/AKfycbz6BDVAzXLNKqPAGjQfPZPSmtT6wAM33zGdGzmAYRYX7QCa6OfwTH9RNYigSU_ACk0UZg/exec';
+/* true = ข้อความ LINE ไม่มีรหัสท้าย */
+const NO_CODE=true;
+function payload(){return {v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f,ph:S.dc?.photo?1:0,s:sig(S.p),t:new Date().toISOString()}}
+async function postReport(){
+  if(!SHEET_URL)return true;
+  try{const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload())});const j=await r.json();return !!j.ok}catch(err){return false}
+}
 function message(){
-  const p=PROJECTS.find(x=>x[0]===S.p)||['','(ยังไม่เลือกโครงการ)',''];const L=[];
-  L.push('รายงานประจำวันผู้รับจ้าง '+thDate(S.d));L.push(p[1]+' ('+p[2]+')');if(BY.trim())L.push('ผู้รายงาน: '+BY.trim());
+  const p=PROJECTS.find(x=>x[0]===S.p)||['','(ไม่มีรหัสโครงการ)',''];const L=[];
+  L.push('รายงานประจำวัน '+thDate(S.d));L.push('โครงการ: '+p[1]+' ('+p[2]+')');if(BY.trim())L.push('ผู้รายงาน: '+BY.trim());
   const allR=S.w.every(w=>w.r),allD=S.w.every(w=>!w.r);
   const lv=S.w.every(w=>w.l===S.w[0].l)?S.w[0].l:S.w.map(w=>w.l||'-').join('/');
-  L.push('อากาศ: '+(allD?'ไม่ตกทั้งวัน':allR?'ฝนตกทั้งวัน':S.w.map((w,i)=>PER[i]+(w.r?' ฝนตก':' ไม่ตก')).join(', '))+(lv?' · น้ำ '+lv+' ม.':''));
+  L.push('สภาพอากาศ: '+(allD?'ไม่ตกทั้งวัน':allR?'ฝนตกทั้งวัน':S.w.map((w,i)=>PER[i]+(w.r?' ฝนตก':' ไม่ตก')).join(', '))+(lv?' · น้ำ '+lv+' ม.':''));
   const ls=a=>a.filter(x=>+x[1]).map(x=>x[0]+' '+x[1]).join(', ')||'-';
   L.push('บุคลากร '+total(S.m)+' คน: '+ls(S.m));L.push('เครื่องจักร '+total(S.e)+' คัน: '+ls(S.e));
-  L.push('งานที่ทำ:');S.k.forEach((w,i)=>L.push((i+1)+'. '+w.n+' '+fmtQ(qtyOf(w))+' '+w.u+(w.mode==='trip'?' ('+num(w.t)+' เที่ยว)':'')+(locOf(w)?' '+locOf(w):'')));if(!S.k.length)L.push('- ไม่มี');
-  if(S.x)L.push('ปัญหา: '+S.x);if(S.o)L.push('งานอื่น: '+S.o);if(S.f)L.push('ขอให้ช่วย: '+S.f);
-  L.push('');L.push(encode({v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f}));
+  L.push('ผลงานวันนี้:');S.k.forEach((w,i)=>L.push((i+1)+'. '+nm(w)+' '+fmtQ(qtyOf(w))+' '+w.u+(w.mode==='trip'?' ('+num(w.t)+' เที่ยว)':'')+(locOf(w)?' '+locOf(w):'')));if(!S.k.length)L.push('- ไม่มี');
+  L.push('ปัญหาและงานอื่น: '+([S.x,S.o,S.f].map(x=>String(x||'').trim()).filter(Boolean).join(' / ')||'-'));
+  if(S.dc?.photo)L.push('เอกสารประกอบ: รูปถ่ายหน้างาน');
+  if(!SHEET_URL&&!NO_CODE){L.push('');L.push(encode(payload()))}
   return L.join('\n');
 }
+/* ข้อมูลจำเป็นตามรายงานประจำวันในระบบ CM: ผู้รายงาน สภาพอากาศ+ระดับน้ำ บุคลากร เครื่องจักร ผลงาน (หรือเหตุที่ไม่มีงาน) */
+function need(){
+  const has=S.k.length>0;const dc=S.dc||{};
+  return [['ชื่อผู้รายงาน',!!BY.trim()],['เลือกชิ้นงานของงานคอนกรีต/เหล็ก/แบบทุกรายการ',S.k.filter(w=>SPEC[w.n]).every(w=>w.part)],['กรอกความยาวเสาเข็มทุกรายการ',S.k.filter(w=>PILE_N.includes(w.n)).every(w=>num(w.len)>0)],['ถ่ายรูปหน้างานแล้ว',!!dc.photo],['ระดับน้ำครบ เช้า บ่าย ค่ำ',S.w.every(w=>String(w.l).trim()!=='')],
+    has?['ปริมาณงานครบทุกรายการ',S.k.every(w=>qtyOf(w)>0)]:['มีงานวันนี้ หรือเขียนเหตุที่ไม่มีงานในข้อ 5',!!S.x.trim()],
+    ['บุคลากรอย่างน้อย 1 คน'+(has?'':' (ถ้ามีคนอยู่หน้างาน)'),!has||total(S.m)>0],['เครื่องจักรอย่างน้อย 1 คัน'+(has?'':' (ถ้ามี)'),!has||total(S.e)>0]];
+}
+function blocked(){const W=need().filter(r=>!r[1]);if(W.length){toast('ยังขาด: '+W[0][0]);$('out').scrollIntoView({block:'start'});return true}return false}
 function rOut(){
-  const W=[];if(!S.p)W.push('ยังไม่ได้เลือกโครงการ');if(S.d<today())W.push('วันที่รายงานไม่ใช่วันนี้ ('+thDate(S.d)+') ตรวจก่อนส่ง');if(!BY.trim())W.push('ยังไม่ใส่ชื่อผู้รายงาน');if(S.k.some(w=>!(qtyOf(w)>0)))W.push('มีงานที่ยังไม่ใส่ปริมาณ');if(S.k.length&&!total(S.m))W.push('มีงานแต่ยังไม่ได้นับบุคลากร');
-  if(S.w.some(w=>w.l===''))W.push('ยังไม่ใส่ระดับน้ำ');if(S.d>today())W.push('วันที่เป็นวันในอนาคต');
-  $('warns').innerHTML=W.map(w=>`<p class="warn">${esc(w)}</p>`).join('');const m=message();$('msg').textContent=m;
-  $('send').href=S.p?'https://line.me/R/share?text='+encodeURIComponent(m):'#';$('send').classList.toggle('off',!S.p);
-  const pv=PREV&&(!LOCK||PREV.p===LOCK);$('prev').hidden=!pv;if(PREV)$('prevTxt').textContent='มีรายงานวันที่ '+thDate(PREV.d)+' ที่ยังไม่ได้ส่ง';
+  const R=need();const W=R.filter(r=>!r[1]).map(r=>r[0]);
+  const T=[];if(S.d<today())T.push('วันที่รายงานไม่ใช่วันนี้ ('+thDate(S.d)+') ตรวจก่อนส่ง');if(S.d>today())T.push('วันที่เป็นวันในอนาคต');
+  if(S.k.some(w=>!locOf(w)))T.push('แนะนำ: ใส่ตำแหน่ง กม. ของทุกงาน');
+  if(S.w.slice(0,2).every(w=>w.r)&&S.k.some(w=>/คอนกรีต/.test(w.n)))T.push('ฝนตกช่วงทำงาน แต่มีงานเทคอนกรีต ตรวจอีกครั้ง');
+  $('warns').innerHTML=R.map(r=>`<li class="${r[1]?'ok':'no'}">${r[1]?'✓':'✗'} ${esc(r[0])}</li>`).join('')+T.map(t=>`<li class="tip">• ${esc(t)}</li>`).join('');
+  $('dPhoto').checked=!!(S.dc||{}).photo;
+  const m=message();$('msg').textContent=m.lastIndexOf('\n\n')>0?m.slice(0,m.lastIndexOf('\n\n'))+'\n\n[รหัสข้อมูลถูกซ่อนไว้ ระบบส่งพร้อมข้อความเมื่อกดคัดลอกหรือส่ง LINE]':m;const ok=!!S.p&&!W.length;
+  $('send').href=ok?'https://line.me/R/share?text='+encodeURIComponent(m):'#';$('send').classList.toggle('off',!ok);
+  const pv=!!PREV;$('prev').hidden=!pv;if(PREV)$('prevTxt').textContent='มีรายงานวันที่ '+thDate(PREV.d)+' ที่ยังไม่ได้ส่ง';
   $('sum').innerHTML=`<b>${total(S.m)}</b> คน · <b>${total(S.e)}</b> คัน · <b>${S.k.length}</b> งาน`+(W.length?`<br><span class="warn" style="font-size:14px">${esc(W[0])}</span>`:'');
   $('sentNote').textContent=S.sent?'ส่งแล้ว '+S.sent:'';$('sentNote').className=S.sent?'sent':'';
   $('same').hidden=!(last&&Array.isArray(last.k)&&last.k.length);save();
 }
-function all(){rLock();$('by').value=BY;$('proj').value=S.p||'';$('date').value=S.d;$('lvl').value=S.lvl||S.w[0].l||'';$('prob').value=S.x;$('other').value=S.o;$('fix').value=S.f;rWx();rCnt('man');rCnt('eq');rWork();rOut()}
+function all(){rLock();if(!LOCK)return;$('by').value=BY;$('date').value=S.d;$('lvl').value=S.lvl||S.w[0].l||'';$('prob').value=[S.x,S.o,S.f].filter(Boolean).join('\n');rWx();rCnt('man');rCnt('eq');rWork();rOut()}
 function markSent(){
   const t=new Date();S.sent=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
   S.k.forEach(w=>{use[w.n]=(use[w.n]||0)+1;if(w.mode==='trip'&&num(w.tv))tripSize[w.n]=num(w.tv)});
-  LS.set('cmr_use',use);LS.set('cmr_trip',tripSize);last={p:S.p,k:S.k.map(w=>({...w}))};LS.set('cmr_last',last);rOut();
+  LS.set('cmr_use',use);LS.set('cmr_trip',tripSize);last={p:S.p,k:S.k.map(w=>({...w}))};LS.set(LK(S.p),last);rOut();
 }
 function addWork(name,unit,canTrip,tv){S.k.push({n:name,u:unit,q:'',canTrip:!!canTrip,mode:canTrip?'trip':'qty',t:0,tv:tripSize[name]??tv??0,a:'',b:''})}
 
@@ -261,18 +344,20 @@ document.addEventListener('click',async e=>{
   if(d.s&&d.k){const x=S[K[d.k]][d.i];x[1]=Math.max(0,(+x[1]||0)+ +d.s);rCnt(d.k);rOut()}
   if(d.t!==undefined){const w=S.k[d.t];w.t=Math.max(0,num(w.t)+ +d.s);rWork();rOut()}
   if(d.mode!==undefined){S.k[d.mode].mode=d.v;rWork();rOut()}
+  if(d.pi!==undefined){const w=S.k[d.pi];const v=SPEC[S.k[d.pi].n][d.pv];w.part=w.part===v?'':v;rWork();rOut()}
+  if(d.cat!==undefined){CAT=CAT===+d.cat?-1:+d.cat;rChips();}
   if(d.w!==undefined){const w=WORK[d.w];addWork(w[0],w[1],w[2],w[3]);rWork();rOut();if(!w[2]){const ins=$('work').querySelectorAll('[data-wq]');ins[ins.length-1]?.focus()}}
   if(d.dw!==undefined){S.k.splice(d.dw,1);rWork();rOut()}
   if(d.new){const inp=$(d.new+'New');const v=inp.value.trim();if(!v)return;if(d.new==='work')addWork(v,'',0,0);else S[K[d.new]].push([v,1]);inp.value='';d.new==='work'?rWork():rCnt(d.new);rOut()}
-  if(b.id==='same'&&last){S.k=last.k.map(w=>({...w,q:'',t:0}));if(last.p&&!LOCK&&!S.p){S.p=last.p;S.pc=1}all();toast('ดึงรายการงานล่าสุดแล้ว ใส่ปริมาณของวันนี้')}
-  if(b.id==='prevUse'&&PREV&&(!LOCK||PREV.p===LOCK)){S={...PREV};LS.set('cmr_prev',null);PREV=null;all();toast('เปิดรายงานวันที่ '+thDate(S.d)+' แล้ว ตรวจและส่ง')}
-  if(b.id==='prevDrop'){LS.set('cmr_prev',null);PREV=null;rOut()}
-  if(b.id==='unlock'){LOCK='';rLock();$('proj').focus()}
-  if((b.id==='copy')&&!S.p){toast('เลือกโครงการก่อน');$('proj').focus();return}
-  if(b.id==='copy'){rOut();try{await navigator.clipboard.writeText(message());markSent();toast('คัดลอกแล้ว ไปวางในแชท LINE ผู้ควบคุมงาน')}catch(err){$('out').scrollIntoView();toast('คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก')}}
+  if(b.id==='same'&&last){S.k=last.k.map(w=>({...w,q:'',t:0}));all();toast('ดึงรายการงานล่าสุดแล้ว ใส่ปริมาณของวันนี้')}
+  if(b.id==='prevUse'&&PREV&&PREV.p===LOCK){S={...PREV};LS.set(PK(LOCK),null);PREV=null;all();toast('เปิดรายงานวันที่ '+thDate(S.d)+' แล้ว ตรวจและส่ง')}
+  if(b.id==='prevDrop'){LS.set(PK(LOCK),null);PREV=null;rOut()}
+  if((b.id==='copy')&&!S.p){toast('ไม่มีรหัสโครงการ ขอลิงก์จากผู้ควบคุมงาน');return}
+  if(b.id==='copy'){rOut();if(blocked())return;if(SHEET_URL&&!await postReport()){toast('ส่งเข้าระบบไม่สำเร็จ ลองอีกครั้งเมื่อมีสัญญาณ');return}try{await navigator.clipboard.writeText(message());markSent();toast('คัดลอกแล้ว ไปวางในแชท LINE ผู้ควบคุมงาน')}catch(err){$('out').scrollIntoView();toast('คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก')}}
   if(b.id==='reset'){if(b.dataset.arm){S=fresh(S);all();delete b.dataset.arm;b.textContent='ล้างงานวันนี้';toast('ล้างแล้ว คนและเครื่องจักรยังอยู่')}else{b.dataset.arm=1;b.textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{delete b.dataset.arm;b.textContent='ล้างงานวันนี้'},4000)}}
 });
-$('send').addEventListener('click',e=>{if(!S.p){e.preventDefault();toast('เลือกโครงการก่อน');$('proj').focus();return}rOut();markSent();toast('กำลังเปิด LINE เลือกแชทผู้ควบคุมงาน')});
+$('send').addEventListener('click',async e=>{if(!S.p){e.preventDefault();toast('ไม่มีรหัสโครงการ ขอลิงก์จากผู้ควบคุมงาน');return}rOut();if(blocked()){e.preventDefault();return}if(SHEET_URL){e.preventDefault();if(!await postReport()){toast('ส่งเข้าระบบไม่สำเร็จ ลองอีกครั้งเมื่อมีสัญญาณ');return}markSent();toast('ส่งเข้าระบบแล้ว');return}markSent();toast('กำลังเปิด LINE เลือกแชทผู้ควบคุมงาน')});
+document.addEventListener('change',e=>{if(e.target.id==='dPhoto'){S.dc={...(S.dc||{}),photo:e.target.checked};rOut()}});
 document.addEventListener('input',e=>{
   const t=e.target,d=t.dataset;
   if(t.id==='by'){BY=t.value;LS.set('cmr_by',BY)}
@@ -282,13 +367,17 @@ document.addEventListener('input',e=>{
   else if(d.wu!==undefined)S.k[d.wu].u=t.value;
   else if(d.tv!==undefined){S.k[d.tv].tv=t.value;const w=S.k[d.tv];t.closest('.work').querySelector('.res').innerHTML='รวม <b>'+esc(fmtQ(qtyOf(w)))+'</b> '+esc(w.u)}
   else if(d.a!==undefined)S.k[d.a].a=t.value;else if(d.b!==undefined)S.k[d.b].b=t.value;
+  else if(d.plen!==undefined)S.k[d.plen].len=t.value;
   else if(t.id==='other')S.o=t.value;else if(t.id==='prob')S.x=t.value;else if(t.id==='fix')S.f=t.value;
   else return;rOut();
 });
-$('proj').addEventListener('change',e=>{S.p=e.target.value;S.pc=1;rOut()});
-window.addEventListener('hashchange',()=>{const c=pickP();if(c){LOCK=c;S.p=c;S.pc=1;all()}});
+window.addEventListener('hashchange',()=>{const c=pickP();if(c&&c!==LOCK){save();openP(c);all()}else if(!c&&!LOCK)all()});
 $('date').addEventListener('change',e=>{if(e.target.value){S.d=e.target.value;S.sent='';rOut()}});
-all();
+/* รายชื่อโครงการ: อ่านจาก projects.json (ผู้ควบคุมงานแก้ไฟล์เดียว) ถ้าอ่านไม่ได้ใช้รายชื่อในไฟล์นี้ */
+(async()=>{
+  try{const r=await fetch('projects.json',{cache:'no-cache'});if(r.ok){const j=await r.json();const L=(j.projects||[]).filter(x=>x&&/^p\d{2}$/.test(x.id)&&x.active!==false).map(x=>[x.id,String(x.name||x.id),String(x.contract||'')]);if(L.length)PROJECTS.splice(0,PROJECTS.length,...L)}}catch(e){}
+  const c=pickP();if(c)openP(c);all();
+})();
 }
 </script>
 </body>
