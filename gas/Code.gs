@@ -45,7 +45,17 @@ function doPost(e) {
   }
 }
 
-/* ตรวจว่า Web App ทำงาน */
-function doGet() {
-  return json_({ ok: true, service: 'cm-reports' });
+/* ตรวจว่า Web App ทำงาน หรืออ่านรายงานของโครงการ
+ * ?action=list&p=p02&s=<ลายเซ็นโครงการ> คืนรายการรายงานทั้งหมดของโครงการนั้น
+ */
+function doGet(e) {
+  var q = (e && e.parameter) || {};
+  if (q.action !== 'list') return json_({ ok: true, service: 'cm-reports' });
+  if (!/^p\d{2}$/.test(q.p || '') || q.s !== sig_(q.p)) return json_({ ok: false, error: 'bad_signature' });
+  var sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+  if (!sheet) return json_({ ok: true, rows: [] });
+  var rows = sheet.getDataRange().getValues().slice(1)
+    .filter(function (r) { return r[1] === q.p; })
+    .map(function (r) { return { received_at: r[0], pid: r[1], date: r[2], by: r[3], data: JSON.parse(r[4] || '{}') }; });
+  return json_({ ok: true, rows: rows });
 }
