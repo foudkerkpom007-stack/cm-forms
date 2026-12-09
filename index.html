@@ -36,6 +36,10 @@ h1,h2,.big{font-family:"IBM Plex Sans Thai",Sarabun,sans-serif}
 .bad h2{color:var(--acc)}
 .req{color:var(--acc);font:600 14px Sarabun,sans-serif}
 .chips button.rec{background:var(--river);color:#fff}
+.catrow{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.catrow button{min-height:44px;border-radius:24px;font-weight:600;font-size:16px;background:var(--soft);border-color:transparent}
+.catrow button.on{background:var(--river);color:#fff}
+.chips.sub{margin:0 0 4px;padding-left:8px;border-left:3px solid var(--river)}
 .chips .lab{width:100%;font-size:14px;color:var(--mut);margin:2px 0 -2px}
 .chk{list-style:none;padding:0;margin:0 0 8px}.chk li{padding:3px 0;font-size:16px}.chk li.no{color:var(--acc);font-weight:600}.chk li.ok{color:var(--mut)}.chk li.tip{color:var(--mut)}
 h2 .no{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--river);color:#fff;font-size:15px;margin-right:8px;flex:none}
@@ -109,7 +113,7 @@ details summary{cursor:pointer;min-height:40px;font-weight:600}
 <header class="top"><div class="col">
   <h1>รายงานประจำวัน</h1>
   <p class="org">งานควบคุมการก่อสร้างเขื่อนป้องกันตลิ่ง</p>
-  <div class="lock" id="lock" hidden><span class="lab">โครงการ (ตามลิงก์ที่ได้รับ)</span><span id="lockName"></span><span class="ct" id="lockCt"></span></div>
+  <div class="lock" id="lock" hidden><span class="lab">โครงการ</span><span id="lockName"></span><span class="ct" id="lockCt"></span></div>
   <div id="head" hidden>
   <div class="warn" id="prev" hidden><span id="prevTxt"></span> <button id="prevUse" type="button">เปิดมาส่ง</button> <button id="prevDrop" type="button">ทิ้ง</button></div>
   <div class="hd"><label><span class="lab">วันที่รายงาน</span><input id="date" type="date"></label><label><span class="lab">ชื่อผู้รายงาน</span><input id="by" placeholder="ใส่ครั้งเดียว เครื่องจำไว้" autocomplete="name"></label></div>
@@ -150,7 +154,6 @@ details summary{cursor:pointer;min-height:40px;font-weight:600}
     <div class="docs" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
       <p class="mut" style="margin:0 0 6px"><b>รายงานประกอบที่ระบบ CM ต้องมี</b></p>
       <label class="row" style="min-height:40px"><input type="checkbox" id="dPhoto" style="width:22px;min-height:22px"> ถ่ายรูปหน้างานวันนี้แล้ว (ส่งตามในแชทเดียวกัน) <span class="req">*</span></label>
-      <label class="row" style="min-height:40px"><input type="checkbox" id="dTest" style="width:22px;min-height:22px"> มีผลทดสอบวัสดุหรือเก็บตัวอย่างวันนี้ (ถ้าเทคอนกรีตหรือนำวัสดุเข้า) <span class="req" id="dTestReq"></span></label>
     </div>
   </section>
 
@@ -167,7 +170,7 @@ details summary{cursor:pointer;min-height:40px;font-weight:600}
     <pre id="msg"></pre>
     <button id="reset" style="width:100%">ล้างงานวันนี้</button>
   </section>
-  <p class="ver">รายงานประจำวัน v2</p>
+  <p class="ver">รายงานประจำวัน v2 · ปรับแก้โดยกองควบคุมการก่อสร้าง จังหวัดมหาสารคาม</p>
 
 </main>
 
@@ -252,12 +255,13 @@ function rWx(){
   if(!all)$('perBox').open=true;
 }
 function rCnt(k){const a=S[K[k]];$(k).innerHTML=a.map((x,i)=>`<div class="cnt ${+x[1]?'':'z'}"><span>${esc(x[0])}</span><button data-k="${k}" data-i="${i}" data-s="-1" aria-label="ลด ${esc(x[0])}">−</button><b>${+x[1]||0}</b><button data-k="${k}" data-i="${i}" data-s="1" aria-label="เพิ่ม ${esc(x[0])}">+</button><button class="rm" data-rm="${k}" data-i="${i}" aria-label="ลบแถว ${esc(x[0])}">ลบ</button></div>`).join('');$(k+'T').textContent='รวม '+total(a)+(k==='man'?' คน':' คัน')}
+let CAT=-1;
+const CATS=[["ขุดดินและดินถม",["ขุดดิน/ตัดทางลำเลียง","ดินถมกลับ"]],["หิน",["นำหินใหญ่เข้า","ทิ้งหินตีนเขื่อน","เรียงหินหน้าเขื่อน"]],["ทราย",["นำทรายเข้า","ถมทรายหน้าเขื่อน","ถมทรายหลังเขื่อน"]],["เสาเข็มและแมทเทรส",["นำเสาเข็มเข้า","ตอกเสาเข็ม","วางกล่องแมทเทรส"]],["ใยและแบบเหล็ก",["ติดตั้งใยสังเคราะห์","ผูกเหล็ก","ตั้งแบบหล่อ"]],["คอนกรีต",["เทคอนกรีต"]],["งานอื่น",["ติดตั้งราวกันตก","ทางเท้า/ปูบล็อก","ติดตั้งท่อระบายน้ำ","นำวัสดุเข้า"]]];
 function rChips(){
   const have=new Set(S.k.map(w=>w.n));
-  const list=WORK.map((w,i)=>({w,i})).filter(x=>!have.has(x.w[0]));
-  const used=list.filter(x=>use[x.w[0]]).sort((a,b)=>use[b.w[0]]-use[a.w[0]]||a.i-b.i).slice(0,4);const us=new Set(used.map(x=>x.i));
-  const chip=x=>`<button data-w="${x.i}" class="${x.w[4]?'rec':''}">+ ${esc(x.w[0])}</button>`;
-  $('chips').innerHTML=(used.length?'<span class="lab">ใช้บ่อย</span>'+used.map(chip).join(''):'')+'<span class="lab">งานหลักเขื่อน (แนะนำ) และงานอื่น เรียงตามลำดับงาน</span>'+list.filter(x=>!us.has(x.i)).map(chip).join('');
+  const cats=CATS.map(([l,ns],i)=>`<button data-cat="${i}" class="${i===CAT?'on':''}" aria-expanded="${i===CAT}">${esc(l)}${ns.every(n=>have.has(n))?' ✓':''}</button>`).join('');
+  const items=CAT>=0?CATS[CAT][1].filter(n=>!have.has(n)).map(n=>{const i=WORK.findIndex(w=>w[0]===n);return `<button data-w="${i}" class="${WORK[i][4]?'rec':''}">+ ${esc(n)}</button>`}).join(''):'';
+  $('chips').innerHTML=`<div class="catrow">${cats}</div>`+(CAT>=0?`<div class="chips sub">${items||'<span class="mut">เพิ่มครบแล้วในหมวดนี้</span>'}</div>`:'');
 }
 function rWork(){
   $('work').innerHTML=S.k.map((w,i)=>{const q=qtyOf(w);return `<div class="work ${q>0?'ok':''}"><div class="wh"><span>${esc(w.n)}</span><button data-dw="${i}">ลบ</button></div>
@@ -282,15 +286,14 @@ function message(){
   L.push('บุคลากร '+total(S.m)+' คน: '+ls(S.m));L.push('เครื่องจักร '+total(S.e)+' คัน: '+ls(S.e));
   L.push('ผลงานวันนี้:');S.k.forEach((w,i)=>L.push((i+1)+'. '+w.n+' '+fmtQ(qtyOf(w))+' '+w.u+(w.mode==='trip'?' ('+num(w.t)+' เที่ยว)':'')+(locOf(w)?' '+locOf(w):'')));if(!S.k.length)L.push('- ไม่มี');
   if(S.x)L.push('ปัญหา-อุปสรรค: '+S.x);if(S.f)L.push('แนวทางการแก้ไข: '+S.f);if(S.o)L.push('การปฏิบัติงานอื่นๆ: '+S.o);
-  const dcs=[S.dc?.photo?'รูปถ่ายหน้างาน':'',S.dc?.test?'ผลทดสอบวัสดุ':''].filter(Boolean);if(dcs.length)L.push('เอกสารประกอบ: '+dcs.join(', '));
+  if(S.dc?.photo)L.push('เอกสารประกอบ: รูปถ่ายหน้างาน');
   L.push('');L.push(encode({v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f}));
   return L.join('\n');
 }
 /* ข้อมูลจำเป็นตามรายงานประจำวันในระบบ CM: ผู้รายงาน สภาพอากาศ+ระดับน้ำ บุคลากร เครื่องจักร ผลงาน (หรือเหตุที่ไม่มีงาน) */
-const TESTW=/เทคอนกรีต|นำหิน|นำทราย|นำเสาเข็ม|นำวัสดุ|ใยสังเคราะห์|แมทเทรส/;
 function need(){
-  const has=S.k.length>0;const tReq=S.k.some(w=>TESTW.test(w.n));const dc=S.dc||{};
-  return [['ชื่อผู้รายงาน',!!BY.trim()],['ถ่ายรูปหน้างานแล้ว',!!dc.photo],...(tReq?[['ผลทดสอบวัสดุหรือเก็บตัวอย่างวันนี้',!!dc.test]]:[]),['ระดับน้ำครบ เช้า บ่าย ค่ำ',S.w.every(w=>String(w.l).trim()!=='')],
+  const has=S.k.length>0;const dc=S.dc||{};
+  return [['ชื่อผู้รายงาน',!!BY.trim()],['ถ่ายรูปหน้างานแล้ว',!!dc.photo],['ระดับน้ำครบ เช้า บ่าย ค่ำ',S.w.every(w=>String(w.l).trim()!=='')],
     has?['ปริมาณงานครบทุกรายการ',S.k.every(w=>qtyOf(w)>0)]:['มีงานวันนี้ หรือเขียนเหตุที่ไม่มีงานในข้อ 5',!!S.x.trim()],
     ['บุคลากรอย่างน้อย 1 คน'+(has?'':' (ถ้ามีคนอยู่หน้างาน)'),!has||total(S.m)>0],['เครื่องจักรอย่างน้อย 1 คัน'+(has?'':' (ถ้ามี)'),!has||total(S.e)>0]];
 }
@@ -301,7 +304,7 @@ function rOut(){
   if(S.k.some(w=>!locOf(w)))T.push('แนะนำ: ใส่ตำแหน่ง กม. ของทุกงาน');
   if(S.w.slice(0,2).every(w=>w.r)&&S.k.some(w=>/คอนกรีต/.test(w.n)))T.push('ฝนตกช่วงทำงาน แต่มีงานเทคอนกรีต ตรวจอีกครั้ง');
   $('warns').innerHTML=R.map(r=>`<li class="${r[1]?'ok':'no'}">${r[1]?'✓':'✗'} ${esc(r[0])}</li>`).join('')+T.map(t=>`<li class="tip">• ${esc(t)}</li>`).join('');
-  $('dPhoto').checked=!!(S.dc||{}).photo;$('dTest').checked=!!(S.dc||{}).test;$('dTestReq').textContent=S.k.some(w=>TESTW.test(w.n))?'*':'';
+  $('dPhoto').checked=!!(S.dc||{}).photo;
   const m=message();$('msg').textContent=m;const ok=!!S.p&&!W.length;
   $('send').href=ok?'https://line.me/R/share?text='+encodeURIComponent(m):'#';$('send').classList.toggle('off',!ok);
   const pv=!!PREV;$('prev').hidden=!pv;if(PREV)$('prevTxt').textContent='มีรายงานวันที่ '+thDate(PREV.d)+' ที่ยังไม่ได้ส่ง';
@@ -325,6 +328,7 @@ document.addEventListener('click',async e=>{
   if(d.s&&d.k){const x=S[K[d.k]][d.i];x[1]=Math.max(0,(+x[1]||0)+ +d.s);rCnt(d.k);rOut()}
   if(d.t!==undefined){const w=S.k[d.t];w.t=Math.max(0,num(w.t)+ +d.s);rWork();rOut()}
   if(d.mode!==undefined){S.k[d.mode].mode=d.v;rWork();rOut()}
+  if(d.cat!==undefined){CAT=CAT===+d.cat?-1:+d.cat;rChips();}
   if(d.w!==undefined){const w=WORK[d.w];addWork(w[0],w[1],w[2],w[3]);rWork();rOut();if(!w[2]){const ins=$('work').querySelectorAll('[data-wq]');ins[ins.length-1]?.focus()}}
   if(d.dw!==undefined){S.k.splice(d.dw,1);rWork();rOut()}
   if(d.new){const inp=$(d.new+'New');const v=inp.value.trim();if(!v)return;if(d.new==='work')addWork(v,'',0,0);else S[K[d.new]].push([v,1]);inp.value='';d.new==='work'?rWork():rCnt(d.new);rOut()}
@@ -336,7 +340,7 @@ document.addEventListener('click',async e=>{
   if(b.id==='reset'){if(b.dataset.arm){S=fresh(S);all();delete b.dataset.arm;b.textContent='ล้างงานวันนี้';toast('ล้างแล้ว คนและเครื่องจักรยังอยู่')}else{b.dataset.arm=1;b.textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{delete b.dataset.arm;b.textContent='ล้างงานวันนี้'},4000)}}
 });
 $('send').addEventListener('click',e=>{if(!S.p){e.preventDefault();toast('ไม่มีรหัสโครงการ ขอลิงก์จากผู้ควบคุมงาน');return}rOut();if(blocked()){e.preventDefault();return}markSent();toast('กำลังเปิด LINE เลือกแชทผู้ควบคุมงาน')});
-document.addEventListener('change',e=>{if(e.target.id==='dPhoto'||e.target.id==='dTest'){S.dc={...(S.dc||{}),[e.target.id==='dPhoto'?'photo':'test']:e.target.checked};rOut()}});
+document.addEventListener('change',e=>{if(e.target.id==='dPhoto'){S.dc={...(S.dc||{}),photo:e.target.checked};rOut()}});
 document.addEventListener('input',e=>{
   const t=e.target,d=t.dataset;
   if(t.id==='by'){BY=t.value;LS.set('cmr_by',BY)}
