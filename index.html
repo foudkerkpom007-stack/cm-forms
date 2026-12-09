@@ -36,6 +36,7 @@ h1,h2,.big{font-family:"IBM Plex Sans Thai",Sarabun,sans-serif}
 .bad h2{color:var(--acc)}
 .req{color:var(--acc);font:600 14px Sarabun,sans-serif}
 .chips button.rec{background:var(--river);color:#fff}
+.tog.parts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .catrow{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 .catrow button{min-height:44px;border-radius:24px;font-weight:600;font-size:16px;background:var(--soft);border-color:transparent}
 .catrow button.on{background:var(--river);color:#fff}
@@ -205,7 +206,7 @@ const MAN=["วิศวกร","โฟร์แมน","ช่างสำร�
 const EQ=["แบ๊คโฮ","รถบรรทุก","ปั้นจั่น","รถบดอัด","รถโม่คอนกรีต","เครื่องตอกเสาเข็ม","เรือ/โป๊ะ"];
 /* name, unit, can count truck trips, default per trip */
 /* รายการงานตามชื่อ BOQ ในระบบ CM งานเขื่อนป้องกันตลิ่ง เรียงตามลำดับงาน: ชื่อ, หน่วย, นับเที่ยวรถได้, ปริมาณต่อเที่ยว, งานหลัก(แนะนำ) */
-const WORK=[["ขุดดิน/ตัดทางลำเลียง","ลบ.ม.",1,10,0],["นำหินใหญ่เข้า","ลบ.ม.",1,10,1],["ทิ้งหินตีนเขื่อน","ลบ.ม.",1,10,1],["นำเสาเข็มเข้า","ต้น",0,0,0],["ตอกเสาเข็ม","ต้น",0,0,1],["วางกล่องแมทเทรส","กล่อง",0,0,1],["นำแมทเทรสเข้า","กล่อง",0,0,0],["นำทรายเข้า","ลบ.ม.",1,10,1],["ถมทรายหน้าเขื่อน","ลบ.ม.",1,10,1],["ถมทรายหลังเขื่อน","ลบ.ม.",1,10,1],["ติดตั้งใยสังเคราะห์","ตร.ม.",0,0,1],["เรียงหินหน้าเขื่อน","ลบ.ม.",0,0,1],["ผูกเหล็ก","กก.",0,0,0],["ตั้งแบบหล่อ","ตร.ม.",0,0,0],["เทคอนกรีต","ลบ.ม.",1,5,1],["ดินถมกลับ","ลบ.ม.",1,10,0],["ติดตั้งราวกันตก","ม.",0,0,0],["ทางเท้า/ปูบล็อก","ตร.ม.",0,0,0],["ติดตั้งท่อระบายน้ำ","ม.",0,0,0],["นำวัสดุเข้า","รายการ",0,0,0]];
+const WORK=[["ขุดดิน/ตัดทางลำเลียง","ลบ.ม.",1,10,0],["นำหินใหญ่เข้า","ลบ.ม.",1,10,1],["ทิ้งหินตีนเขื่อน","ลบ.ม.",1,10,1],["นำเสาเข็มเข้า","ต้น",0,0,0],["ตอกเสาเข็ม","ต้น",0,0,1],["วางกล่องแมทเทรส","กล่อง",0,0,1],["นำแมทเทรสเข้า","กล่อง",0,0,0],["นำทรายเข้า","ลบ.ม.",1,10,1],["ถมทรายหน้าเขื่อน","ลบ.ม.",1,10,1],["ถมทรายหลังเขื่อน","ลบ.ม.",1,10,1],["ติดตั้งใยสังเคราะห์","ตร.ม.",0,0,1],["นำใยสังเคราะห์เข้า","ตร.ม.",0,0,0],["เรียงหินหน้าเขื่อน","ลบ.ม.",0,0,1],["ผูกเหล็ก","กก.",0,0,0],["ตั้งแบบหล่อ","ตร.ม.",0,0,0],["เทคอนกรีต","ลบ.ม.",1,5,1],["ดินถมกลับ","ลบ.ม.",1,10,0],["ติดตั้งราวกันตก","ม.",0,0,0],["ทางเท้า/ปูบล็อก","ตร.ม.",0,0,0],["ติดตั้งท่อระบายน้ำ","ม.",0,0,0],["นำวัสดุเข้า","รายการ",0,0,0]];
 const PER=["เช้า","บ่าย","ค่ำ"];
 const PER_T=["เช้า 07:30–13:30","บ่าย 13:30–17:00","ค่ำ 17:30–07:00"];
 const $=id=>document.getElementById(id);
@@ -255,15 +256,20 @@ function rWx(){
 }
 function rCnt(k){const a=S[K[k]];$(k).innerHTML=a.map((x,i)=>`<div class="cnt ${+x[1]?'':'z'}"><span>${esc(x[0])}</span><button data-k="${k}" data-i="${i}" data-s="-1" aria-label="ลด ${esc(x[0])}">−</button><b>${+x[1]||0}</b><button data-k="${k}" data-i="${i}" data-s="1" aria-label="เพิ่ม ${esc(x[0])}">+</button><button class="rm" data-rm="${k}" data-i="${i}" aria-label="ลบแถว ${esc(x[0])}">ลบ</button></div>`).join('');$(k+'T').textContent='รวม '+total(a)+(k==='man'?' คน':' คัน')}
 let CAT=-1;
-const CATS=[["ขุดดินและดินถม",["ขุดดิน/ตัดทางลำเลียง","ดินถมกลับ"]],["หิน",["นำหินใหญ่เข้า","ทิ้งหินตีนเขื่อน","เรียงหินหน้าเขื่อน"]],["ทราย",["นำทรายเข้า","ถมทรายหน้าเขื่อน","ถมทรายหลังเขื่อน"]],["เสาเข็ม",["นำเสาเข็มเข้า","ตอกเสาเข็ม"]],["แมทเทรส",["นำแมทเทรสเข้า","วางกล่องแมทเทรส"]],["แผ่นใยสังเคราะห์",["ติดตั้งใยสังเคราะห์"]],["คอนกรีต",["เทคอนกรีต","ผูกเหล็ก","ตั้งแบบหล่อ"]],["งานอื่น",["ติดตั้งราวกันตก","ทางเท้า/ปูบล็อก","ติดตั้งท่อระบายน้ำ","นำวัสดุเข้า"]]];
+const CATS=[["ขุดดินและดินถม",["ขุดดิน/ตัดทางลำเลียง","ดินถมกลับ"]],["หิน",["นำหินใหญ่เข้า","ทิ้งหินตีนเขื่อน","เรียงหินหน้าเขื่อน"]],["ทราย",["นำทรายเข้า","ถมทรายหน้าเขื่อน","ถมทรายหลังเขื่อน"]],["เสาเข็ม",["นำเสาเข็มเข้า","ตอกเสาเข็ม"]],["แมทเทรส",["นำแมทเทรสเข้า","วางกล่องแมทเทรส"]],["แผ่นใยสังเคราะห์",["ติดตั้งใยสังเคราะห์","นำใยสังเคราะห์เข้า"]],["คอนกรีต",["เทคอนกรีต","ผูกเหล็ก","ตั้งแบบหล่อ"]],["งานอื่น",["ติดตั้งราวกันตก","ทางเท้า/ปูบล็อก","ติดตั้งท่อระบายน้ำ","นำวัสดุเข้า"]]];
 function rChips(){
   const have=new Set(S.k.map(w=>w.n));
   const cats=CATS.map(([l,ns],i)=>`<button data-cat="${i}" class="${i===CAT?'on':''}" aria-expanded="${i===CAT}">${esc(l)}${ns.every(n=>have.has(n))?' ✓':''}</button>`).join('');
   const items=CAT>=0?CATS[CAT][1].filter(n=>!have.has(n)).map(n=>{const i=WORK.findIndex(w=>w[0]===n);return `<button data-w="${i}" class="${WORK[i][4]?'rec':''}">+ ${esc(n)}</button>`}).join(''):'';
   $('chips').innerHTML=`<div class="catrow">${cats}</div>`+(CAT>=0?`<div class="chips sub">${items||'<span class="mut">เพิ่มครบแล้วในหมวดนี้</span>'}</div>`:'');
 }
+/* งานคอนกรีต/เหล็ก/แบบ ต้องระบุชิ้นงานตามระบบ CM (ดูจากรายการที่บันทึกไว้: คาน บันได คันหิน บ่อพัก ระบายน้ำ แผง) */
+const PARTS=["คาน","บันได","คันหิน","บ่อพัก","ระบายน้ำ","แผง"];
+const PARTW=["เทคอนกรีต","ผูกเหล็ก","ตั้งแบบหล่อ"];
+const nm=w=>w.n+(w.part?' ('+w.part+')':'');
 function rWork(){
-  $('work').innerHTML=S.k.map((w,i)=>{const q=qtyOf(w);return `<div class="work ${q>0?'ok':''}"><div class="wh"><span>${esc(w.n)}</span><button data-dw="${i}">ลบ</button></div>
+  $('work').innerHTML=S.k.map((w,i)=>{const q=qtyOf(w);return `<div class="work ${q>0?'ok':''}"><div class="wh"><span>${esc(nm(w))}</span><button data-dw="${i}">ลบ</button></div>
+  ${PARTW.includes(w.n)?`<div class="tog parts">${PARTS.map((p,j)=>`<button data-pi="${i}" data-pv="${j}" class="${w.part===p?'on':''}">${p}</button>`).join('')}</div>`:''}
   ${w.canTrip?`<div class="tog"><button data-mode="${i}" data-v="trip" class="${w.mode==='trip'?'on':''}">นับเที่ยวรถ</button><button data-mode="${i}" data-v="qty" class="${w.mode!=='trip'?'on':''}">ใส่ปริมาณ</button></div>`:''}
   ${w.mode==='trip'?`<div class="trip"><button data-t="${i}" data-s="-1" aria-label="ลดเที่ยว">−</button><div><b>${num(w.t)}</b> <span class="mut">เที่ยว</span></div><button data-t="${i}" data-s="1" aria-label="เพิ่มเที่ยว">+</button></div>
    <div class="per-trip"><span>เที่ยวละ</span><input data-tv="${i}" inputmode="decimal" value="${esc(w.tv)}" aria-label="ปริมาณต่อเที่ยว"><span>${esc(w.u)}</span></div>
@@ -274,7 +280,7 @@ function rWork(){
 }
 
 function encode(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s)}
-function items(){return S.k.map(w=>({n:w.n,q:String(+qtyOf(w).toFixed(3)),u:w.u,l:locOf(w)}))}
+function items(){return S.k.map(w=>({n:nm(w),q:String(+qtyOf(w).toFixed(3)),u:w.u,l:locOf(w)}))}
 function message(){
   const p=PROJECTS.find(x=>x[0]===S.p)||['','(ไม่มีรหัสโครงการ)',''];const L=[];
   L.push('รายงานประจำวัน '+thDate(S.d));L.push('โครงการ: '+p[1]+' ('+p[2]+')');if(BY.trim())L.push('ผู้รายงาน: '+BY.trim());
@@ -283,7 +289,7 @@ function message(){
   L.push('สภาพอากาศ: '+(allD?'ไม่ตกทั้งวัน':allR?'ฝนตกทั้งวัน':S.w.map((w,i)=>PER[i]+(w.r?' ฝนตก':' ไม่ตก')).join(', '))+(lv?' · น้ำ '+lv+' ม.':''));
   const ls=a=>a.filter(x=>+x[1]).map(x=>x[0]+' '+x[1]).join(', ')||'-';
   L.push('บุคลากร '+total(S.m)+' คน: '+ls(S.m));L.push('เครื่องจักร '+total(S.e)+' คัน: '+ls(S.e));
-  L.push('ผลงานวันนี้:');S.k.forEach((w,i)=>L.push((i+1)+'. '+w.n+' '+fmtQ(qtyOf(w))+' '+w.u+(w.mode==='trip'?' ('+num(w.t)+' เที่ยว)':'')+(locOf(w)?' '+locOf(w):'')));if(!S.k.length)L.push('- ไม่มี');
+  L.push('ผลงานวันนี้:');S.k.forEach((w,i)=>L.push((i+1)+'. '+nm(w)+' '+fmtQ(qtyOf(w))+' '+w.u+(w.mode==='trip'?' ('+num(w.t)+' เที่ยว)':'')+(locOf(w)?' '+locOf(w):'')));if(!S.k.length)L.push('- ไม่มี');
   if(S.x)L.push('ปัญหา-อุปสรรค: '+S.x);if(S.f)L.push('แนวทางการแก้ไข: '+S.f);if(S.o)L.push('การปฏิบัติงานอื่นๆ: '+S.o);
   if(S.dc?.photo)L.push('เอกสารประกอบ: รูปถ่ายหน้างาน');
   L.push('');L.push(encode({v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f}));
@@ -292,7 +298,7 @@ function message(){
 /* ข้อมูลจำเป็นตามรายงานประจำวันในระบบ CM: ผู้รายงาน สภาพอากาศ+ระดับน้ำ บุคลากร เครื่องจักร ผลงาน (หรือเหตุที่ไม่มีงาน) */
 function need(){
   const has=S.k.length>0;const dc=S.dc||{};
-  return [['ชื่อผู้รายงาน',!!BY.trim()],['ถ่ายรูปหน้างานแล้ว',!!dc.photo],['ระดับน้ำครบ เช้า บ่าย ค่ำ',S.w.every(w=>String(w.l).trim()!=='')],
+  return [['ชื่อผู้รายงาน',!!BY.trim()],['เลือกชิ้นงานของงานคอนกรีต/เหล็ก/แบบทุกรายการ',S.k.filter(w=>PARTW.includes(w.n)).every(w=>w.part)],['ถ่ายรูปหน้างานแล้ว',!!dc.photo],['ระดับน้ำครบ เช้า บ่าย ค่ำ',S.w.every(w=>String(w.l).trim()!=='')],
     has?['ปริมาณงานครบทุกรายการ',S.k.every(w=>qtyOf(w)>0)]:['มีงานวันนี้ หรือเขียนเหตุที่ไม่มีงานในข้อ 5',!!S.x.trim()],
     ['บุคลากรอย่างน้อย 1 คน'+(has?'':' (ถ้ามีคนอยู่หน้างาน)'),!has||total(S.m)>0],['เครื่องจักรอย่างน้อย 1 คัน'+(has?'':' (ถ้ามี)'),!has||total(S.e)>0]];
 }
@@ -327,6 +333,7 @@ document.addEventListener('click',async e=>{
   if(d.s&&d.k){const x=S[K[d.k]][d.i];x[1]=Math.max(0,(+x[1]||0)+ +d.s);rCnt(d.k);rOut()}
   if(d.t!==undefined){const w=S.k[d.t];w.t=Math.max(0,num(w.t)+ +d.s);rWork();rOut()}
   if(d.mode!==undefined){S.k[d.mode].mode=d.v;rWork();rOut()}
+  if(d.pi!==undefined){const w=S.k[d.pi];const v=PARTS[d.pv];w.part=w.part===v?'':v;rWork();rOut()}
   if(d.cat!==undefined){CAT=CAT===+d.cat?-1:+d.cat;rChips();}
   if(d.w!==undefined){const w=WORK[d.w];addWork(w[0],w[1],w[2],w[3]);rWork();rOut();if(!w[2]){const ins=$('work').querySelectorAll('[data-wq]');ins[ins.length-1]?.focus()}}
   if(d.dw!==undefined){S.k.splice(d.dw,1);rWork();rOut()}
