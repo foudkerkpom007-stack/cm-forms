@@ -93,7 +93,7 @@ button:active{transform:translateY(1px)}
 .per-trip{display:grid;grid-template-columns:auto 5.5em auto;gap:6px;align-items:center;margin-top:6px;font-size:15px;color:var(--mut)}
 .per-trip input{text-align:right;min-height:42px}
 .res{margin-top:6px;font-size:16px}
-.km{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;margin-top:8px;font-size:15px;color:var(--mut)}
+.km{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center;margin-top:8px;font-size:15px;color:var(--mut)}
 .km input{min-height:44px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:4}
 .bar .col{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
@@ -160,9 +160,7 @@ details summary{cursor:pointer;min-height:40px;font-weight:600}
 
   <section class="card">
     <h2><span class="t"><span class="no">5</span>ปัญหาและงานอื่น</span> <small>ถ้ามี</small></h2>
-    <label class="f"><span>ปัญหา-อุปสรรค</span><textarea id="prob" placeholder="เช่น น้ำขึ้นสูง รถหินเข้าไม่ได้ วัสดุยังไม่มา"></textarea></label>
-    <label class="f"><span>แนวทางการแก้ไข / ขอให้ผู้ควบคุมงานช่วย</span><textarea id="fix" placeholder="ถ้ามี"></textarea></label>
-    <label class="f"><span>การปฏิบัติงานอื่นๆ</span><textarea id="other" placeholder="งานที่ไม่อยู่ในรายการด้านบน"></textarea></label>
+    <label class="f"><span>ปัญหา / งานอื่น / ขอให้ผู้ควบคุมงานช่วย</span><textarea id="prob" placeholder="เช่น น้ำขึ้นสูง รถหินเข้าไม่ได้ หรือระบุงานที่ทำนอกรายการ"></textarea></label>
   </section>
 
   <section class="card" id="out">
@@ -279,7 +277,7 @@ function rWork(){
    <div class="per-trip"><span>เที่ยวละ</span><input data-tv="${i}" inputmode="decimal" value="${esc(w.tv)}" aria-label="ปริมาณต่อเที่ยว"><span>${esc(w.u)}</span></div>
    <div class="res">รวม <b>${fmtQ(q)}</b> ${esc(w.u)}</div>`
   :`<div class="qty"><input data-wq="${i}" inputmode="decimal" value="${esc(w.q)}" placeholder="0" aria-label="ปริมาณ ${esc(w.n)}"><input data-wu="${i}" value="${esc(w.u)}" aria-label="หน่วย"></div>`}
-  <div class="km"><span>กม.</span><input data-a="${i}" inputmode="decimal" value="${esc(w.a)}" placeholder="0+000" aria-label="จาก กม."><span>ถึง</span><input data-b="${i}" inputmode="decimal" value="${esc(w.b)}" placeholder="0+050" aria-label="ถึง กม."></div></div>`}).join('')||'<p class="mut">แตะชื่องานด้านบนเพื่อเพิ่ม ถ้าวันนี้หยุดงาน ให้เขียนเหตุผลในช่องปัญหา</p>';
+  <div class="km"><span>ตำแหน่ง กม.</span><input data-a="${i}" value="${esc(w.a)}" placeholder="เช่น 0+100–0+150" aria-label="ตำแหน่ง กม."></div></div>`}).join('')||'<p class="mut">แตะชื่องานด้านบนเพื่อเพิ่ม ถ้าวันนี้หยุดงาน ให้เขียนเหตุผลในช่องปัญหา</p>';
   rChips();
 }
 
@@ -321,7 +319,7 @@ function rOut(){
   $('sentNote').textContent=S.sent?'ส่งแล้ว '+S.sent:'';$('sentNote').className=S.sent?'sent':'';
   $('same').hidden=!(last&&Array.isArray(last.k)&&last.k.length);save();
 }
-function all(){rLock();if(!LOCK)return;$('by').value=BY;$('date').value=S.d;$('lvl').value=S.lvl||S.w[0].l||'';$('prob').value=S.x;$('other').value=S.o;$('fix').value=S.f;rWx();rCnt('man');rCnt('eq');rWork();rOut()}
+function all(){rLock();if(!LOCK)return;$('by').value=BY;$('date').value=S.d;$('lvl').value=S.lvl||S.w[0].l||'';$('prob').value=[S.x,S.o,S.f].filter(Boolean).join('\n');rWx();rCnt('man');rCnt('eq');rWork();rOut()}
 function markSent(){
   const t=new Date();S.sent=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
   S.k.forEach(w=>{use[w.n]=(use[w.n]||0)+1;if(w.mode==='trip'&&num(w.tv))tripSize[w.n]=num(w.tv)});
