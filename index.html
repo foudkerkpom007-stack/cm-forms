@@ -283,6 +283,13 @@ function rWork(){
 
 function encode(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s)}
 function items(){return S.k.map(w=>({n:nm(w),q:String(+qtyOf(w).toFixed(3)),u:w.u,l:locOf(w)}))}
+/* ที่เก็บรายงาน: ใส่ลิงก์ Apps Script (Web App) เมื่อตั้งค่าแล้ว ถ้าว่างจะใช้ LINE พร้อมรหัสตามเดิม */
+const SHEET_URL='';
+function payload(){return {v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f,ph:S.dc?.photo?1:0,s:sig(S.p),t:new Date().toISOString()}}
+async function postReport(){
+  if(!SHEET_URL)return true;
+  try{const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload())});const j=await r.json();return !!j.ok}catch(err){return false}
+}
 function message(){
   const p=PROJECTS.find(x=>x[0]===S.p)||['','(ไม่มีรหัสโครงการ)',''];const L=[];
   L.push('รายงานประจำวัน '+thDate(S.d));L.push('โครงการ: '+p[1]+' ('+p[2]+')');if(BY.trim())L.push('ผู้รายงาน: '+BY.trim());
@@ -294,7 +301,7 @@ function message(){
   L.push('ผลงานวันนี้:');S.k.forEach((w,i)=>L.push((i+1)+'. '+nm(w)+' '+fmtQ(qtyOf(w))+' '+w.u+(w.mode==='trip'?' ('+num(w.t)+' เที่ยว)':'')+(locOf(w)?' '+locOf(w):'')));if(!S.k.length)L.push('- ไม่มี');
   L.push('ปัญหาและงานอื่น: '+([S.x,S.o,S.f].map(x=>String(x||'').trim()).filter(Boolean).join(' / ')||'-'));
   if(S.dc?.photo)L.push('เอกสารประกอบ: รูปถ่ายหน้างาน');
-  L.push('');L.push(encode({v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f,ph:S.dc?.photo?1:0}));
+  if(!SHEET_URL){L.push('');L.push(encode(payload()))}
   return L.join('\n');
 }
 /* ข้อมูลจำเป็นตามรายงานประจำวันในระบบ CM: ผู้รายงาน สภาพอากาศ+ระดับน้ำ บุคลากร เครื่องจักร ผลงาน (หรือเหตุที่ไม่มีงาน) */
@@ -344,10 +351,10 @@ document.addEventListener('click',async e=>{
   if(b.id==='prevUse'&&PREV&&PREV.p===LOCK){S={...PREV};LS.set(PK(LOCK),null);PREV=null;all();toast('เปิดรายงานวันที่ '+thDate(S.d)+' แล้ว ตรวจและส่ง')}
   if(b.id==='prevDrop'){LS.set(PK(LOCK),null);PREV=null;rOut()}
   if((b.id==='copy')&&!S.p){toast('ไม่มีรหัสโครงการ ขอลิงก์จากผู้ควบคุมงาน');return}
-  if(b.id==='copy'){rOut();if(blocked())return;try{await navigator.clipboard.writeText(message());markSent();toast('คัดลอกแล้ว ไปวางในแชท LINE ผู้ควบคุมงาน')}catch(err){$('out').scrollIntoView();toast('คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก')}}
+  if(b.id==='copy'){rOut();if(blocked())return;if(SHEET_URL&&!await postReport()){toast('ส่งเข้าระบบไม่สำเร็จ ลองอีกครั้งเมื่อมีสัญญาณ');return}try{await navigator.clipboard.writeText(message());markSent();toast('คัดลอกแล้ว ไปวางในแชท LINE ผู้ควบคุมงาน')}catch(err){$('out').scrollIntoView();toast('คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก')}}
   if(b.id==='reset'){if(b.dataset.arm){S=fresh(S);all();delete b.dataset.arm;b.textContent='ล้างงานวันนี้';toast('ล้างแล้ว คนและเครื่องจักรยังอยู่')}else{b.dataset.arm=1;b.textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{delete b.dataset.arm;b.textContent='ล้างงานวันนี้'},4000)}}
 });
-$('send').addEventListener('click',e=>{if(!S.p){e.preventDefault();toast('ไม่มีรหัสโครงการ ขอลิงก์จากผู้ควบคุมงาน');return}rOut();if(blocked()){e.preventDefault();return}markSent();toast('กำลังเปิด LINE เลือกแชทผู้ควบคุมงาน')});
+$('send').addEventListener('click',async e=>{if(!S.p){e.preventDefault();toast('ไม่มีรหัสโครงการ ขอลิงก์จากผู้ควบคุมงาน');return}rOut();if(blocked()){e.preventDefault();return}if(SHEET_URL){e.preventDefault();if(!await postReport()){toast('ส่งเข้าระบบไม่สำเร็จ ลองอีกครั้งเมื่อมีสัญญาณ');return}markSent();toast('ส่งเข้าระบบแล้ว');return}markSent();toast('กำลังเปิด LINE เลือกแชทผู้ควบคุมงาน')});
 document.addEventListener('change',e=>{if(e.target.id==='dPhoto'){S.dc={...(S.dc||{}),photo:e.target.checked};rOut()}});
 document.addEventListener('input',e=>{
   const t=e.target,d=t.dataset;
