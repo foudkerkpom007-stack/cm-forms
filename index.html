@@ -294,7 +294,7 @@ function message(){
   L.push('ผลงานวันนี้:');S.k.forEach((w,i)=>L.push((i+1)+'. '+nm(w)+' '+fmtQ(qtyOf(w))+' '+w.u+(w.mode==='trip'?' ('+num(w.t)+' เที่ยว)':'')+(locOf(w)?' '+locOf(w):'')));if(!S.k.length)L.push('- ไม่มี');
   L.push('ปัญหาและงานอื่น: '+([S.x,S.o,S.f].map(x=>String(x||'').trim()).filter(Boolean).join(' / ')||'-'));
   if(S.dc?.photo)L.push('เอกสารประกอบ: รูปถ่ายหน้างาน');
-  L.push('');L.push(encode({v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f}));
+  L.push('');L.push(encode({v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f,ph:S.dc?.photo?1:0}));
   return L.join('\n');
 }
 /* ข้อมูลจำเป็นตามรายงานประจำวันในระบบ CM: ผู้รายงาน สภาพอากาศ+ระดับน้ำ บุคลากร เครื่องจักร ผลงาน (หรือเหตุที่ไม่มีงาน) */
