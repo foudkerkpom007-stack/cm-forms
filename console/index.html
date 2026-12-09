@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตัวอย่าง คอนโซลผู้ควบคุมงาน</title>
+<meta name="claude:search" content="คอนโซลผู้ควบคุมงาน ส่งลิงก์แบบรายงานให้ผู้รับจ้าง รับรายงานจาก LINE และจัดการโครงการ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for a site engineer, calm and exact
+   IDEA the ผู้ควบคุมงาน daily logbook page, ruled and stamped
+   PICTURE progress rail: plan marker, result to date, today's gain in orange
+   COLOUR river teal ground band, concrete paper, safety orange accent
+   TYPE IBM Plex Sans Thai 600 + Sarabun
+   LAYOUT band with project + rail on top; form left, sticky summary right; one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#121619);--panel:light-dark(#ffffff,#1b2125);--ink:light-dark(#15191c,#e8ebec);--mut:light-dark(#5d666c,#9aa6ad);--line:light-dark(#d9d5cc,#2f383e);--river:#0f5560;--river2:light-dark(#d7e9ea,#173a40);--acc:#e8590c;--bad:light-dark(#b42318,#ff8a7a);--ok:light-dark(#18794e,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"IBM Plex Sans Thai",Sarabun,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+.top{background:var(--river);color:#fff;padding:22px max(4vw,16px) 26px}
+.top .sub{color:#cfe3e5;margin:0 0 16px;font-size:15px}
+.wrap{max-width:1240px;margin:0 auto}
+.pick{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:10px;margin-bottom:18px}
+.top select,.top input{background:#0b3f47;color:#fff;border:1px solid #3d7f88}
+select,input,textarea,button{font:inherit;font-size:16px}
+select,input,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--river)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+.rail{position:relative;height:46px;background:#0b3f47;border-radius:6px;overflow:hidden}
+.rail .res{position:absolute;inset:0 auto 0 0;background:#8fc9cf}
+.rail .add{position:absolute;top:0;bottom:0;background:var(--acc)}
+.rail .plan{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px 20px;margin-top:12px}
+.figs b{display:block;font:700 clamp(22px,3vw,30px)/1.1 "IBM Plex Sans Thai",sans-serif;white-space:nowrap}
+.figs span{color:#cfe3e5;font-size:14px}
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;padding:20px max(4vw,16px) 48px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wx div{border:1px solid var(--line);border-radius:6px;padding:10px}
+.wx label{display:flex;gap:6px;align-items:center;min-height:32px}
+.wx input[type=checkbox]{width:20px;min-height:20px}
+.mut{color:var(--mut);font-size:14px}
+.list .it{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 40px;gap:6px;margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input{min-height:38px;padding:4px 6px}
+td.q input{width:6.5em;text-align:right}
+tr.over td{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.bar{height:6px;background:var(--river2);border-radius:3px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--river)}
+.side{position:sticky;top:12px;align-self:start}
+pre{white-space:pre-wrap;background:var(--river2);border-radius:6px;padding:12px;font:14px/1.5 Sarabun,sans-serif;max-height:420px;overflow:auto;margin:8px 0}
+.warn{border-left:4px solid var(--bad);padding:6px 10px;margin:6px 0;background:color-mix(in srgb,var(--bad) 8%,transparent);font-size:15px}
+.st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:13px;border:1px solid var(--line)}
+.st.ready{border-color:var(--acc);color:var(--acc)}.st.entered{border-color:var(--ok);color:var(--ok)}
+.hist td{font-size:14px}
+details summary{cursor:pointer;font-weight:600;min-height:36px}
+.note{font-size:13px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+[hidden]{display:none!important}
+body.con-on .top .pick,body.con-on .top .rail,body.con-on .top .figs,body.con-on .top .sub{display:none}
+.tabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.tabs button{background:#0b3f47;color:#fff;border-color:#3d7f88}
+.tabs button.on{background:#fff;color:var(--river);border-color:#fff}
+.con{padding:20px max(4vw,16px) 48px}
+.con .card h2 .no{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--river);color:#fff;font-size:14px;margin-right:8px}
+.grid td,.grid th{text-align:center;white-space:nowrap}
+.grid td:first-child,.grid th:first-child{text-align:left;white-space:normal;min-width:14em}
+.cell{min-height:32px;min-width:3.2em;padding:2px 6px;font-size:13px}
+.cell.none{color:var(--mut);border-style:dashed}
+.cell.draft{border-color:var(--mut)}
+.cell.ready{border-color:var(--acc);color:var(--acc)}
+.cell.entered{border-color:var(--ok);color:var(--ok)}
+.cell.sel{outline:3px solid var(--river)}
+.lk td{vertical-align:middle}
+.lk a.send-l,.lk button{min-height:36px;font-size:14px}
+a.send-l{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border-radius:6px;background:#06c755;color:#fff;font-weight:600;text-decoration:none}
+.pj input{min-height:36px;padding:4px 6px}
+.pj input.n{width:5.5em;text-align:right}
+.off td{opacity:.55}
+.det{border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:12px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.pick{grid-template-columns:minmax(0,1fr)}.wx{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:5px 3px}}
+</style>
+</head>
+<header class="top"><div class="wrap">
+  <h1>คอนโซลผู้ควบคุมงาน</h1>
+  <p class="sub">ส่งลิงก์แบบรายงานให้ผู้รับจ้าง รับข้อความรายงานจาก LINE ตรวจรายการ และจัดการโครงการ ข้อมูลเก็บไว้ในที่เก็บข้อมูลของหน้านี้</p>
+  <p class="mut" id="conn" style="margin:0"></p>
+</div></header>
+
+<div class="wrap con" id="con">
+  <section class="card" style="border-color:var(--acc)">
+    <h2><span class="no">1</span>รับรายงานจาก LINE</h2>
+    <p class="mut" style="margin:0 0 6px">วางข้อความทั้งก้อนที่ผู้รับจ้างส่งมา ระบบดูโครงการและวันที่จากรหัสในข้อความ</p>
+    <textarea id="cIn" rows="3" placeholder="วางข้อความจาก LINE"></textarea>
+    <div class="row" style="margin-top:8px"><button class="pri" id="cLoad">นำเข้า</button><span class="mut" id="cMsg"></span></div>
+  </section>
+  <section class="card">
+    <h2><span class="no">2</span>ส่งลิงก์แบบรายงานให้ผู้รับจ้าง</h2>
+    <p class="mut" style="margin:0 0 8px">ลิงก์ของแต่ละโครงการมีรหัสตรวจ ผู้รับจ้างเปิดได้เฉพาะโครงการของตัวเอง</p>
+    <div class="scroll"><table class="lk"><thead><tr><th>โครงการ</th><th>สัญญา</th><th>ส่งลิงก์</th></tr></thead><tbody id="cLinks"></tbody></table></div>
+  </section>
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0"><span class="no">3</span>รายงานทุกโครงการ</h2>
+      <div class="row"><label class="mut">ถึงวันที่ <input type="date" id="cTo" style="width:auto"></label><button class="sm" id="cReload">รีเฟรช</button></div></div>
+    <p class="mut" style="margin:6px 0">7 วันล่าสุด · ว่าง = ยังไม่ได้รับ · ร่าง · พร้อมลง = รอ Claude ลงระบบ</p>
+    <div class="scroll"><table class="grid"><thead id="cHead"></thead><tbody id="cGrid"></tbody></table></div>
+    <div class="det" id="cDet" hidden>
+      <div class="row" style="justify-content:space-between"><b id="cDetH"></b><span class="st" id="cDetSt"></span></div>
+      <p class="mut" id="cDetInfo" style="margin:4px 0"></p>
+      <pre id="cDetTxt"></pre>
+      <div class="row">
+        <button class="pri" id="cReady">ตั้งเป็นพร้อมให้ Claude ลง</button>
+        <button id="cDraft">กลับเป็นร่าง</button>
+        <button id="cDel">ลบรายงานนี้</button>
+      </div>
+      <details style="margin-top:8px"><summary>แทนที่ด้วยข้อความใหม่จาก LINE</summary>
+        <textarea id="cRepIn" rows="3" placeholder="วางข้อความฉบับแก้ไขของวันนี้"></textarea>
+        <div class="row" style="margin-top:6px"><button id="cRep">แทนที่</button><span class="mut" id="cRepMsg"></span></div>
+      </details>
+    </div>
+  </section>
+  <section class="card">
+    <h2><span class="no">4</span>ข้อมูลโครงการ</h2>
+    <p class="mut" style="margin:0 0 8px">แก้ชื่อ เลขสัญญา และเปิด/ปิดรับรายงาน โครงการที่ปิดรับจะไม่อยู่ในรายการส่งลิงก์</p>
+    <div class="scroll"><table class="pj"><thead><tr><th>รหัส</th><th>ชื่อโครงการ</th><th>สัญญา</th><th>รับรายงาน</th><th></th></tr></thead><tbody id="cProj"></tbody></table></div>
+    <div class="row" style="margin-top:8px"><button id="cAdd">+ เพิ่มโครงการ</button><button id="cJson">สร้าง projects.json สำหรับฟอร์มผู้รับจ้าง</button></div>
+    <div id="cJsonBox" hidden>
+      <p class="mut">คัดลอกข้อความด้านล่าง ไปวางแทนเนื้อไฟล์ projects.json บน GitHub แล้วกด Commit changes</p>
+      <pre id="cJsonTxt"></pre><button id="cJsonCopy">คัดลอก</button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:0};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const thDate=s=>{const [y,m,d]=s.split('-').map(Number);const M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];return d+' '+M[m-1]+' '+(y+543)};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
+const PER=['เช้า','บ่าย','ค่ำ'];
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let db=null, projects={}, entries={}, CSEL=null;
+const sortIds=()=>Object.keys(projects).sort((a,b)=>(projects[b].top?1:0)-(projects[a].top?1:0)||a.localeCompare(b));
+const active=p=>p.active!==false;
+const STN={draft:'ร่าง',ready:'พร้อมลง'};
+
+async function saveProject(p){projects[p.id]=p;if(db){await db.doc('projects/'+p.id).set(p)}else LS.set('cm_projects',projects)}
+async function saveEntry(e){e.savedAt=new Date().toISOString();entries[e.pid+'_'+e.date]=e;if(db){await db.doc('entries/'+e.pid+'_'+e.date).set(JSON.parse(JSON.stringify(e)))}else LS.set('cm_entries',entries)}
+async function removeEntry(k){delete entries[k];if(db){await db.doc('entries/'+k).delete()}else LS.set('cm_entries',entries)}
+
+/* รหัสตรวจลิงก์ ต้องตรงกับ sig() ในฟอร์มผู้รับจ้าง (cm-forms/index.html) */
+const FORM_BASE='https://foudkerkpom007-stack.github.io/cm-forms/';
+const sig=p=>{let h=2166136261;for(const c of 'cmr-link|'+p){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).padStart(7,'0').slice(-5)};
+const linkOf=id=>FORM_BASE+'?p='+id+'&k='+sig(id);
+function shareMsg(p){return 'รายงานประจำวัน\n'+p.name+' ('+p.contract+')\nกรอกทุกวันหลังเลิกงาน แล้วกดปุ่มเขียว "ส่ง LINE" ส่งเข้าแชทผู้ควบคุมงาน พร้อมรูปถ่ายหน้างาน\nลิงก์นี้ใช้ได้เฉพาะโครงการนี้\n'+linkOf(p.id)}
+
+function renderShare(){
+  const ids=sortIds().filter(id=>active(projects[id]));
+  $('cLinks').innerHTML=ids.map(id=>{const p=projects[id];return `<tr><td>${esc(p.name)}<div class="note">${esc(id)}</div></td><td>${esc(p.contract)}</td><td><div class="row"><a class="send-l" href="https://line.me/R/share?text=${encodeURIComponent(shareMsg(p))}" target="_blank" rel="noopener">ส่ง LINE</a><button class="sm" data-clink="${esc(id)}">คัดลอกลิงก์</button><a class="note" href="${esc(linkOf(id))}" target="_blank" rel="noopener">เปิดดู</a></div></td></tr>`}).join('')||'<tr><td class="mut">ไม่มีโครงการที่เปิดรับรายงาน</td></tr>';
+}
+function days(){const to=$('cTo').value||today();const [y,m,d]=to.split('-').map(Number);const out=[];for(let i=6;i>=0;i--){const t=new Date(y,m-1,d-i);out.push(t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'))}return out}
+async function loadAllEntries(){
+  if(!db)return;const ids=Object.keys(projects);
+  await Promise.all(ids.map(async id=>{try{const s=await db.collection('entries').where('pid','==',id).get();s.docs.forEach(x=>{entries[x.id]=x.data()})}catch(e){}}));
+}
+function renderGrid(){
+  const D=days();const ids=sortIds().filter(id=>active(projects[id])||D.some(d=>entries[id+'_'+d]));
+  $('cHead').innerHTML='<tr><th>โครงการ</th>'+D.map(d=>`<th>${esc(thDate(d).split(' ').slice(0,2).join(' '))}</th>`).join('')+'</tr>';
+  $('cGrid').innerHTML=ids.map(id=>'<tr><td>'+esc(projects[id].name)+'</td>'+D.map(d=>{const e=entries[id+'_'+d];const st=e?(e.status==='ready'?'ready':'draft'):'none';const k=id+'_'+d;return `<td><button class="cell ${st}${CSEL===k?' sel':''}" data-cell="${esc(k)}" aria-label="${esc(projects[id].name+' '+thDate(d))}">${e?STN[st]:'–'}</button></td>`}).join('')+'</tr>').join('')||'<tr><td class="mut">ยังไม่มีโครงการ</td></tr>';
+  renderDet();
+}
+function reportText(e){
+  const ls=a=>(a||[]).filter(x=>num(x.c)>0).map(x=>x.n+' '+x.c).join(', ')||'-';
+  const L=[];
+  L.push('วันที่: '+thDate(e.date));
+  L.push('สภาพอากาศ: '+(e.weather||[]).map((w,i)=>PER[i]+' '+(w.rain?'ฝนตก':'ไม่ตก')+(w.level?' น้ำ '+w.level:'')).join(' · '));
+  L.push('บุคลากร: '+ls(e.man));L.push('เครื่องจักร: '+ls(e.eq));
+  L.push('ผลงาน:');(e.items||[]).forEach((w,i)=>L.push((i+1)+'. '+w.n+' '+w.q+' '+(w.u||'')+(w.l?' @ '+w.l:'')));if(!(e.items||[]).length)L.push('- ไม่มี');
+  if(e.other)L.push('ปัญหาและงานอื่น: '+e.other);
+  if(e.prob)L.push('ปัญหา-อุปสรรค: '+e.prob);
+  if(e.fix)L.push('แนวทางการแก้ไข: '+e.fix);
+  if(e.by)L.push('ผู้รายงาน: '+e.by);
+  return L.join('\n');
+}
+function renderDet(){
+  const k=CSEL;$('cDet').hidden=!k;if(!k)return;const i=k.lastIndexOf('_'),id=k.slice(0,i),d=k.slice(i+1);const p=projects[id]||{name:id};const e=entries[k];
+  $('cDetH').textContent=p.name+' · '+thDate(d);
+  $('cDetSt').textContent=e?STN[e.status==='ready'?'ready':'draft']:'ยังไม่ได้รับรายงาน';$('cDetSt').className='st '+(e?(e.status==='ready'?'ready':'draft'):'');
+  $('cDetInfo').textContent=e?['ผลงาน '+(e.items||[]).length+' รายการ',e.cmrAt?'รับข้อความ '+new Date(e.cmrAt).toLocaleString('th-TH'):'',e.savedAt?'บันทึกล่าสุด '+new Date(e.savedAt).toLocaleString('th-TH'):''].filter(Boolean).join(' · '):'ยังไม่มีข้อมูลของวันนี้ วางข้อความจาก LINE ด้านบน';
+  $('cDetTxt').textContent=e?(e.cmrText||reportText(e)):'';$('cDetTxt').hidden=!e;
+  $('cReady').disabled=!e||e.status==='ready';$('cDraft').disabled=!e||e.status!=='ready';$('cDel').disabled=!e;
+  $('cRepMsg').textContent='';
+}
+async function setStatus(k,st){
+  const e=entries[k];if(!e)return;const n=JSON.parse(JSON.stringify(e));n.status=st;
+  try{await saveEntry(n);renderGrid();toast(st==='ready'?'ตั้งเป็นพร้อมลงแล้ว':'กลับเป็นร่างแล้ว')}catch(err){toast('บันทึกไม่สำเร็จ: '+(err?.code||'ลองใหม่'))}
+}
+async function delEntry(k){
+  try{await removeEntry(k);if(CSEL===k)CSEL=null;renderGrid();toast('ลบแล้ว')}catch(err){toast('ลบไม่สำเร็จ: '+(err?.code||''))}
+}
+
+/* ===== นำเข้ารายงานจากข้อความ LINE ===== */
+function findCode(t){
+  const g=t.match(/CMR1:\s*([A-Za-z0-9+/=\s]+)/);if(g)return g[1].replace(/\s+/g,'');
+  const L=t.split(/\r?\n/).map(x=>x.trim());let run='';
+  for(let i=L.length-1;i>=0;i--){if(!L[i])continue;if(/^[A-Za-z0-9+/=]+$/.test(L[i]))run=L[i]+run;else break}
+  return run.length>=40?run:'';
+}
+/* คืนค่า {ok, msg, key} โดยไม่แตะหน้าจอ */
+async function storeReport(text){
+  const raw=findCode(text);
+  if(!raw)return {ok:false,msg:'ไม่พบรหัสข้อมูลในข้อความ วางข้อความทั้งก้อนจาก LINE'};
+  let R;try{const bin=atob(raw+'='.repeat((4-raw.length%4)%4));R=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}catch(e){return {ok:false,msg:'รหัสเสียหาย ให้ผู้รับจ้างคัดลอกใหม่ทั้งข้อความ'}}
+  if(!R||R.v!==1||!projects[R.p])return {ok:false,msg:'ไม่พบโครงการในรหัส'};
+  const ownC=projects[R.p].contract;
+  if(!ownC||!text.includes('('+ownC+')'))return {ok:false,msg:'ชื่อโครงการในข้อความไม่ตรงกับรหัสโครงการ ไม่นำเข้า'};
+  const other=Object.values(projects).find(q=>q.id!==R.p&&q.contract&&text.includes('('+q.contract+')'));
+  if(other)return {ok:false,msg:'ข้อความมีชื่อโครงการอื่น ('+other.contract+') ปนอยู่ ไม่นำเข้า'};
+  const date=/^\d{4}-\d\d-\d\d$/.test(R.d)?R.d:today();
+  const k=R.p+'_'+date;
+  const old=entries[k];
+  if(old&&old.cmr===raw)return {ok:false,msg:'ข้อความนี้นำเข้าไว้แล้ว ไม่นำเข้าซ้ำ',key:k,dup:true};
+  const e={pid:String(R.p),date,weather:PER.map((_,i)=>({rain:!!(R.w&&R.w[i]&&R.w[i].r),level:String((R.w&&R.w[i]&&R.w[i].l)??'')})),
+    man:(R.m||[]).map(x=>({n:String(x[0]),c:String(x[1])})),eq:(R.e||[]).map(x=>({n:String(x[0]),c:String(x[1])})),
+    items:(R.k||[]).map(w=>({n:String(w.n),q:String(w.q??''),u:String(w.u||''),l:String(w.l||'')})),
+    other:String(R.o||''),prob:String(R.x||''),fix:String(R.f||''),photo:!!R.ph,by:String(R.by||''),
+    cmr:raw,cmrText:text.trim(),cmrAt:new Date().toISOString(),status:'draft'};
+  await saveEntry(e);
+  return {ok:true,replaced:!!old,key:k,count:e.items.length,by:e.by};
+}
+async function importText(text,msgEl){
+  const r=await storeReport(text);
+  if(!r.ok){msgEl.textContent=r.msg;return false}
+  if(r.key)CSEL=r.key;
+  if(r.key&&!days().includes(r.key.slice(r.key.lastIndexOf('_')+1)))$('cTo').value=r.key.slice(r.key.lastIndexOf('_')+1);
+  msgEl.textContent=(r.replaced?'แทนที่รายงานเดิมของวันนี้แล้ว. ':'')+(r.by?'ผู้รายงาน '+r.by+'. ':'')+'รับผลงาน '+r.count+' รายการ (ร่าง) ตรวจก่อนกดพร้อมให้ Claude ลง';
+  renderGrid();return true;
+}
+
+function renderProj(){
+  const ids=sortIds();
+  $('cProj').innerHTML=ids.map(id=>{const p=projects[id];return `<tr class="${p.active===false?'off':''}"><td>${esc(id)}</td><td><input data-pf="name" data-id="${esc(id)}" value="${esc(p.name)}" aria-label="ชื่อโครงการ ${esc(id)}"></td><td><input data-pf="contract" data-id="${esc(id)}" value="${esc(p.contract)}" style="width:9em" aria-label="เลขสัญญา"></td><td><label class="row"><input type="checkbox" data-pact="${esc(id)}" ${p.active===false?'':'checked'} style="width:20px;min-height:20px"> เปิด</label></td><td><button class="sm" data-psave="${esc(id)}">บันทึก</button></td></tr>`}).join('');
+}
+function projJson(){
+  const L=sortIds().map(id=>{const p=projects[id];return {id,name:p.name,contract:p.contract,active:active(p)}});
+  return JSON.stringify({updated:today(),note:'รายชื่อโครงการของฟอร์มผู้รับจ้าง สร้างจากคอนโซลผู้ควบคุมงาน active=false คือปิดรับรายงาน',projects:L},null,1)+'\n';
+}
+function renderCon(){renderShare();renderGrid();renderProj()}
+
+/* ===== เหตุการณ์ ===== */
+$('cTo').value=today();$('cTo').addEventListener('change',renderGrid);
+$('cReload').onclick=async()=>{await loadAllEntries();renderGrid();toast('อัปเดตแล้ว')};
+$('cLoad').onclick=async()=>{const t=$('cIn').value.trim();if(!t){$('cMsg').textContent='ยังไม่ได้วางข้อความ';return}if(await importText(t,$('cMsg')))$('cIn').value=''};
+$('cRep').onclick=async()=>{const t=$('cRepIn').value.trim();if(!t){$('cRepMsg').textContent='ยังไม่ได้วางข้อความ';return}if(await importText(t,$('cRepMsg')))$('cRepIn').value=''};
+$('cReady').onclick=()=>CSEL&&setStatus(CSEL,'ready');$('cDraft').onclick=()=>CSEL&&setStatus(CSEL,'draft');
+$('cDel').onclick=()=>{const b=$('cDel');if(!CSEL)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='แตะอีกครั้งเพื่อยืนยันการลบ';setTimeout(()=>{delete b.dataset.arm;b.textContent='ลบรายงานนี้'},4000);return}delete b.dataset.arm;b.textContent='ลบรายงานนี้';delEntry(CSEL)};
+$('con').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.cell){CSEL=CSEL===d.cell?null:d.cell;renderGrid();if(CSEL)$('cDet').scrollIntoView({block:'nearest'})}
+  if(d.clink){try{await navigator.clipboard.writeText(linkOf(d.clink));toast('คัดลอกลิงก์แล้ว')}catch(err){toast('คัดลอกไม่ได้ ใช้ปุ่มส่ง LINE แทน')}}
+  if(d.psave){const id=d.psave,p={...projects[id]};$('cProj').querySelectorAll(`[data-id="${CSS.escape(id)}"]`).forEach(x=>{const f=x.dataset.pf;p[f]=x.value.trim()});p.active=$('cProj').querySelector(`[data-pact="${CSS.escape(id)}"]`).checked;if(!p.name||!p.contract){toast('ต้องมีชื่อและเลขสัญญา');return}try{await saveProject(p);renderCon();toast('บันทึก '+id+' แล้ว')}catch(err){toast('บันทึกไม่สำเร็จ')}}
+});
+$('cAdd').onclick=async()=>{let n=1;while(projects['p'+String(n).padStart(2,'0')])n++;if(n>99){toast('รหัสโครงการเต็ม');return}const id='p'+String(n).padStart(2,'0');try{await saveProject({id,name:'โครงการใหม่ '+id,contract:'',active:false});renderCon();toast('เพิ่ม '+id+' แล้ว ใส่ชื่อ เลขสัญญา ติ๊กเปิดรับรายงาน แล้วกดบันทึก')}catch(err){toast('เพิ่มไม่สำเร็จ')}};
+$('cJson').onclick=()=>{$('cJsonTxt').textContent=projJson();$('cJsonBox').hidden=false};
+$('cJsonCopy').onclick=async()=>{try{await navigator.clipboard.writeText(projJson());toast('คัดลอกแล้ว')}catch(e){toast('คัดลอกไม่ได้ ให้เลือกข้อความเอง')}};
+
+/* ===== เริ่มทำงาน ===== */
+function bootLocal(){projects=LS.get('cm_projects',{});entries=LS.get('cm_entries',{});$('conn').textContent='เก็บข้อมูลไว้ในเบราว์เซอร์นี้เท่านั้น';renderCon()}
+(async()=>{
+  const timer=setTimeout(()=>{if(!db)$('conn').textContent='ยังเชื่อมต่อที่เก็บข้อมูลไม่ได้'},10000);
+  let d=null;try{d=await window.claude?.use?.('db')}catch(e){}
+  if(!d){clearTimeout(timer);bootLocal();return}
+  db=d;
+  try{const s=await db.collection('projects').get();clearTimeout(timer);s.docs.forEach(x=>{projects[x.id]=x.data()});$('conn').textContent='ข้อมูลเก็บไว้กับหน้านี้';await loadAllEntries();renderCon()}
+  catch(e){clearTimeout(timer);$('conn').textContent='อ่านที่เก็บข้อมูลไม่ได้ ใช้ข้อมูลในเบราว์เซอร์แทน';db=null;bootLocal()}
+})();
+</script>
+</body>
+</html>
