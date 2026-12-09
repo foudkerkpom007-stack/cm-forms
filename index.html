@@ -256,7 +256,7 @@ function rCnt(k){const a=S[K[k]];$(k).innerHTML=a.map((x,i)=>`<div class="cnt ${
 let CAT=-1;
 const CATS=[["ขุดดินและดินถม",["ขุดดิน/ตัดทางลำเลียง","ดินถมกลับ"]],["หิน",["นำหินใหญ่เข้า","ทิ้งหินตีนเขื่อน","เรียงหินหน้าเขื่อน"]],["ทราย",["นำทรายเข้า","ถมทรายหน้าเขื่อน","ถมทรายหลังเขื่อน"]],["เสาเข็ม",["นำเสาเข็มเข้า","ตอกเสาเข็ม"]],["แมทเทรส",["นำแมทเทรสเข้า","ทิ้งกล่องแมทเทรส"]],["แผ่นใยสังเคราะห์",["ติดตั้งใยสังเคราะห์","นำใยสังเคราะห์เข้า"]],["คอนกรีต",["เทคอนกรีต","ผูกเหล็ก","ตั้งแบบหล่อ"]],["งานอื่น",["ติดตั้งราวกันตก","ทางเท้า/ปูบล็อก","ติดตั้งท่อระบายน้ำ","นำวัสดุเข้า","งานเชื่อม"]]];
 function rChips(){
-  const have=new Set(S.k.map(w=>w.n));
+  const have=new Set(S.k.filter(w=>!PILE_N.includes(w.n)).map(w=>w.n));
   const cats=CATS.map(([l,ns],i)=>`<button data-cat="${i}" class="${i===CAT?'on':''}" aria-expanded="${i===CAT}">${esc(l)}${ns.every(n=>have.has(n))?' ✓':''}</button>`).join('');
   const items=CAT>=0?CATS[CAT][1].filter(n=>!have.has(n)).map(n=>{const i=WORK.findIndex(w=>w[0]===n);return `<button data-w="${i}" class="${WORK[i][4]?'rec':''}">+ ${esc(n)}</button>`}).join(''):'';
   $('chips').innerHTML=`<div class="catrow">${cats}</div>`+(CAT>=0?`<div class="chips sub">${items||'<span class="mut">เพิ่มครบแล้วในหมวดนี้</span>'}</div>`:'');
