@@ -292,7 +292,7 @@ function message(){
   const ls=a=>a.filter(x=>+x[1]).map(x=>x[0]+' '+x[1]).join(', ')||'-';
   L.push('บุคลากร '+total(S.m)+' คน: '+ls(S.m));L.push('เครื่องจักร '+total(S.e)+' คัน: '+ls(S.e));
   L.push('ผลงานวันนี้:');S.k.forEach((w,i)=>L.push((i+1)+'. '+nm(w)+' '+fmtQ(qtyOf(w))+' '+w.u+(w.mode==='trip'?' ('+num(w.t)+' เที่ยว)':'')+(locOf(w)?' '+locOf(w):'')));if(!S.k.length)L.push('- ไม่มี');
-  if(S.x)L.push('ปัญหา-อุปสรรค: '+S.x);if(S.f)L.push('แนวทางการแก้ไข: '+S.f);if(S.o)L.push('การปฏิบัติงานอื่นๆ: '+S.o);
+  L.push('ปัญหาและงานอื่น: '+([S.x,S.o,S.f].map(x=>String(x||'').trim()).filter(Boolean).join(' / ')||'-'));
   if(S.dc?.photo)L.push('เอกสารประกอบ: รูปถ่ายหน้างาน');
   L.push('');L.push(encode({v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f}));
   return L.join('\n');
