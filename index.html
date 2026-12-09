@@ -312,7 +312,7 @@ function rOut(){
   if(S.w.slice(0,2).every(w=>w.r)&&S.k.some(w=>/คอนกรีต/.test(w.n)))T.push('ฝนตกช่วงทำงาน แต่มีงานเทคอนกรีต ตรวจอีกครั้ง');
   $('warns').innerHTML=R.map(r=>`<li class="${r[1]?'ok':'no'}">${r[1]?'✓':'✗'} ${esc(r[0])}</li>`).join('')+T.map(t=>`<li class="tip">• ${esc(t)}</li>`).join('');
   $('dPhoto').checked=!!(S.dc||{}).photo;
-  const m=message();$('msg').textContent=m;const ok=!!S.p&&!W.length;
+  const m=message();$('msg').textContent=m.lastIndexOf('\n\n')>0?m.slice(0,m.lastIndexOf('\n\n'))+'\n\n[รหัสข้อมูลถูกซ่อนไว้ ระบบส่งพร้อมข้อความเมื่อกดคัดลอกหรือส่ง LINE]':m;const ok=!!S.p&&!W.length;
   $('send').href=ok?'https://line.me/R/share?text='+encodeURIComponent(m):'#';$('send').classList.toggle('off',!ok);
   const pv=!!PREV;$('prev').hidden=!pv;if(PREV)$('prevTxt').textContent='มีรายงานวันที่ '+thDate(PREV.d)+' ที่ยังไม่ได้ส่ง';
   $('sum').innerHTML=`<b>${total(S.m)}</b> คน · <b>${total(S.e)}</b> คัน · <b>${S.k.length}</b> งาน`+(W.length?`<br><span class="warn" style="font-size:14px">${esc(W[0])}</span>`:'');
