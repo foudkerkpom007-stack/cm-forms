@@ -356,7 +356,7 @@ document.addEventListener('click',async e=>{
   if(b.id==='copy'){rOut();if(blocked())return;if(SHEET_URL&&!await postReport()){toast('ส่งเข้าระบบไม่สำเร็จ ลองอีกครั้งเมื่อมีสัญญาณ');return}try{await navigator.clipboard.writeText(message());markSent();toast('คัดลอกแล้ว ไปวางในแชท LINE ผู้ควบคุมงาน')}catch(err){$('out').scrollIntoView();toast('คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก')}}
   if(b.id==='reset'){if(b.dataset.arm){S=fresh(S);all();delete b.dataset.arm;b.textContent='ล้างงานวันนี้';toast('ล้างแล้ว คนและเครื่องจักรยังอยู่')}else{b.dataset.arm=1;b.textContent='แตะอีกครั้งเพื่อยืนยันการล้าง';setTimeout(()=>{delete b.dataset.arm;b.textContent='ล้างงานวันนี้'},4000)}}
 });
-$('send').addEventListener('click',async e=>{if(!S.p){e.preventDefault();toast('ไม่มีรหัสโครงการ ขอลิงก์จากผู้ควบคุมงาน');return}rOut();if(blocked()){e.preventDefault();return}if(SHEET_URL){e.preventDefault();if(!await postReport()){toast('ส่งเข้าระบบไม่สำเร็จ ลองอีกครั้งเมื่อมีสัญญาณ');return}markSent();toast('ส่งเข้าระบบแล้ว');return}markSent();toast('กำลังเปิด LINE เลือกแชทผู้ควบคุมงาน')});
+$('send').addEventListener('click',async e=>{if(!S.p){e.preventDefault();toast('ไม่มีรหัสโครงการ ขอลิงก์จากผู้ควบคุมงาน');return}rOut();if(blocked()){e.preventDefault();return}$('send').href='https://line.me/R/share?text='+encodeURIComponent(message());if(SHEET_URL){if(await postReport()){e.preventDefault();markSent();toast('ส่งเข้าระบบแล้ว');return}toast('ส่งเข้าระบบไม่สำเร็จ จึงเปิด LINE ให้ส่งแทน')}markSent();toast('กำลังเปิด LINE เลือกแชทผู้ควบคุมงาน')});
 document.addEventListener('change',e=>{if(e.target.id==='dPhoto'){S.dc={...(S.dc||{}),photo:e.target.checked};rOut()}});
 document.addEventListener('input',e=>{
   const t=e.target,d=t.dataset;
