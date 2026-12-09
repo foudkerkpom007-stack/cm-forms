@@ -266,12 +266,14 @@ function rChips(){
 /* งานคอนกรีต/เหล็ก/แบบ ต้องระบุชิ้นงานตามระบบ CM (ดูจากรายการที่บันทึกไว้: คาน บันได คันหิน บ่อพัก ระบายน้ำ แผง) */
 const PARTS=["คาน","บันได","คันหิน","บ่อพัก","ระบายน้ำ","แผง"];
 /* ชนิดและขนาดเสาเข็มตามที่บันทึกในระบบ CM (โครงการดินดำพัฒนา ม.11 เกิ้ง ระยะ 2) */
-const PILES=["คอร. 0.22x0.22x7.00 ม.","คอร. 0.22x0.22x9.00 ม.","คอร.B 0.30x0.30x12.00 ม.","คอร.B 0.30x0.30x14.00 ม.","คอร.A 0.30x0.50x12.00 ม.","คอร.A 0.30x0.50x14.00 ม.","คอร.C 0.30x0.30x12.00 ม."];
+const PILES=["0.22x0.22","A 0.30x0.50","B 0.30x0.30","C 0.30x0.30"];
+const PILE_N=["ตอกเสาเข็ม","นำเสาเข็มเข้า"];
 const SPEC={"เทคอนกรีต":PARTS,"ผูกเหล็ก":PARTS,"ตั้งแบบหล่อ":PARTS,"ตอกเสาเข็ม":PILES,"นำเสาเข็มเข้า":PILES,"ทิ้งกล่องแมทเทรส":["ขนาด 6.00x2.00x0.30 ม."]};
-const nm=w=>w.n+(w.part?' ('+w.part+')':'');
+const nm=w=>w.n+(w.part?' ('+w.part+')':'')+(PILE_N.includes(w.n)&&num(w.len)>0?' ยาว '+w.len+' ม.':'');
 function rWork(){
   $('work').innerHTML=S.k.map((w,i)=>{const q=qtyOf(w);return `<div class="work ${q>0?'ok':''}"><div class="wh"><span>${esc(nm(w))}</span><button data-dw="${i}">ลบ</button></div>
   ${SPEC[w.n]?`<div class="tog parts">${SPEC[w.n].map((p,j)=>`<button data-pi="${i}" data-pv="${j}" class="${w.part===p?'on':''}">${p}</button>`).join('')}</div>`:''}
+  ${PILE_N.includes(w.n)?`<div class="per-trip"><span>ความยาว</span><input data-plen="${i}" inputmode="decimal" value="${esc(w.len||'')}" placeholder="เช่น 12" aria-label="ความยาวเสาเข็ม"><span>ม.</span></div>`:''}
   ${w.canTrip?`<div class="tog"><button data-mode="${i}" data-v="trip" class="${w.mode==='trip'?'on':''}">นับเที่ยวรถ</button><button data-mode="${i}" data-v="qty" class="${w.mode!=='trip'?'on':''}">ใส่ปริมาณ</button></div>`:''}
   ${w.mode==='trip'?`<div class="trip"><button data-t="${i}" data-s="-1" aria-label="ลดเที่ยว">−</button><div><b>${num(w.t)}</b> <span class="mut">เที่ยว</span></div><button data-t="${i}" data-s="1" aria-label="เพิ่มเที่ยว">+</button></div>
    <div class="per-trip"><span>เที่ยวละ</span><input data-tv="${i}" inputmode="decimal" value="${esc(w.tv)}" aria-label="ปริมาณต่อเที่ยว"><span>${esc(w.u)}</span></div>
@@ -300,7 +302,7 @@ function message(){
 /* ข้อมูลจำเป็นตามรายงานประจำวันในระบบ CM: ผู้รายงาน สภาพอากาศ+ระดับน้ำ บุคลากร เครื่องจักร ผลงาน (หรือเหตุที่ไม่มีงาน) */
 function need(){
   const has=S.k.length>0;const dc=S.dc||{};
-  return [['ชื่อผู้รายงาน',!!BY.trim()],['เลือกชิ้นงานของงานคอนกรีต/เหล็ก/แบบทุกรายการ',S.k.filter(w=>SPEC[w.n]).every(w=>w.part)],['ถ่ายรูปหน้างานแล้ว',!!dc.photo],['ระดับน้ำครบ เช้า บ่าย ค่ำ',S.w.every(w=>String(w.l).trim()!=='')],
+  return [['ชื่อผู้รายงาน',!!BY.trim()],['เลือกชิ้นงานของงานคอนกรีต/เหล็ก/แบบทุกรายการ',S.k.filter(w=>SPEC[w.n]).every(w=>w.part)],['กรอกความยาวเสาเข็มทุกรายการ',S.k.filter(w=>PILE_N.includes(w.n)).every(w=>num(w.len)>0)],['ถ่ายรูปหน้างานแล้ว',!!dc.photo],['ระดับน้ำครบ เช้า บ่าย ค่ำ',S.w.every(w=>String(w.l).trim()!=='')],
     has?['ปริมาณงานครบทุกรายการ',S.k.every(w=>qtyOf(w)>0)]:['มีงานวันนี้ หรือเขียนเหตุที่ไม่มีงานในข้อ 5',!!S.x.trim()],
     ['บุคลากรอย่างน้อย 1 คน'+(has?'':' (ถ้ามีคนอยู่หน้างาน)'),!has||total(S.m)>0],['เครื่องจักรอย่างน้อย 1 คัน'+(has?'':' (ถ้ามี)'),!has||total(S.e)>0]];
 }
@@ -358,6 +360,7 @@ document.addEventListener('input',e=>{
   else if(d.wu!==undefined)S.k[d.wu].u=t.value;
   else if(d.tv!==undefined){S.k[d.tv].tv=t.value;const w=S.k[d.tv];t.closest('.work').querySelector('.res').innerHTML='รวม <b>'+esc(fmtQ(qtyOf(w)))+'</b> '+esc(w.u)}
   else if(d.a!==undefined)S.k[d.a].a=t.value;else if(d.b!==undefined)S.k[d.b].b=t.value;
+  else if(d.plen!==undefined)S.k[d.plen].len=t.value;
   else if(t.id==='other')S.o=t.value;else if(t.id==='prob')S.x=t.value;else if(t.id==='fix')S.f=t.value;
   else return;rOut();
 });
