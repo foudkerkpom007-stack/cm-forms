@@ -284,7 +284,7 @@ function rWork(){
 function encode(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s)}
 function items(){return S.k.map(w=>({n:nm(w),q:String(+qtyOf(w).toFixed(3)),u:w.u,l:locOf(w)}))}
 /* ที่เก็บรายงาน: ใส่ลิงก์ Apps Script (Web App) เมื่อตั้งค่าแล้ว ถ้าว่างจะใช้ LINE พร้อมรหัสตามเดิม */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbz6BDVAzXLNKqPAGjQfPZPSmtT6wAM33zGdGzmAYRYX7QCa6OfwTH9RNYigSU_ACk0UZg/exec';
 /* true = ข้อความ LINE ไม่มีรหัสท้าย */
 const NO_CODE=true;
 function payload(){return {v:1,p:S.p,d:S.d,by:BY.trim(),w:S.w,m:S.m.filter(x=>+x[1]),e:S.e.filter(x=>+x[1]),k:items(),o:S.o,x:S.x,f:S.f,ph:S.dc?.photo?1:0,s:sig(S.p),t:new Date().toISOString()}}
